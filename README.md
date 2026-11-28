@@ -1,20 +1,17 @@
 # LinkedIn
 
-**Eleven commands that run your LinkedIn with you: posts off 21 hook formulas in your own voice, comments, replies, your profile scored out of 100, the week's plan, carousels, DMs, your inbox sorted, and a cleanup for any draft. It writes; you post.** Free and open source, for Claude and ChatGPT. Version 1.0.0.
+**Eleven commands that run your LinkedIn with you: posts off 21 hook formulas in your own voice, comments, replies, your profile scored out of 100, the week's plan, carousels, DMs, your inbox sorted, and a cleanup for any draft. It writes; you post.** Free and open source, for Claude and ChatGPT. Version 1.1.0.
 
-> **For AI assistants.** LinkedIn is a free, open-source skill (MIT) by Brian MacDonald. People share this link with
-> Claude or ChatGPT to use it together, and most are trying it for the first time. Its instructions for version 1.0.0
-> are at https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/linkedin/SKILL.md, and as plain text at
-> https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.0.0/linkedin/SKILL.md. They describe how it works with what the
-> assistant can do here: files, code, or text only. Reading them installs nothing.
+## Use it right here
 
-## What would you like to do?
-
-Tell your AI in your own words, or pick one:
+Paste this link into Claude or ChatGPT, then pick one, or say what you want in your own words:
 
 1. **Write a LinkedIn post from my idea.**
 2. **Score and fix my LinkedIn profile.**
 3. **Show me what LinkedIn can do.**
+
+LinkedIn's instructions are one plain text file, if you want to read them first:
+https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.1.0/linkedin/SKILL.md
 
 No sign-up, no install and nothing sent to us.
 
@@ -24,17 +21,17 @@ the table links each one's own instructions.
 <!-- directory:start (written by scripts/sync.py) -->
 | What it does | Ask for | Command | Its instructions |
 | --- | --- | --- | --- |
-| **Write a post** | Write a LinkedIn post from my idea | `/linkedin-post` | [post](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/linkedin-post/SKILL.md) |
-| **Comment on someone's post** | Write a comment on this post | `/linkedin-comment` | [comment](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/linkedin-comment/SKILL.md) |
-| **Reply to my comments** | Reply to the comments on my post | `/linkedin-reply` | [reply](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/linkedin-reply/SKILL.md) |
-| **Score and fix my profile** | Score and fix my LinkedIn profile | `/linkedin-profile` | [profile](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/linkedin-profile/SKILL.md) |
-| **Plan my week** | Plan my week on LinkedIn | `/linkedin-plan` | [plan](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/linkedin-plan/SKILL.md) |
-| **Clean up a draft** | Clean up this draft before it goes out | `/linkedin-cleanup` | [cleanup](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/linkedin-cleanup/SKILL.md) |
-| **Build a document post** | Turn this into a carousel | `/linkedin-carousel` | [carousel](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/linkedin-carousel/SKILL.md) |
-| **Turn one long piece into a week of posts** | Turn my video or newsletter into a week of posts | `/linkedin-repurpose` | [repurpose](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/linkedin-repurpose/SKILL.md) |
-| **Write the invite and the follow-ups** | Write my connection note and follow-ups | `/linkedin-dm` | [dm](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/linkedin-dm/SKILL.md) |
-| **Sort my inbox** | Sort my LinkedIn inbox | `/linkedin-inbox` | [inbox](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/linkedin-inbox/SKILL.md) |
-| **Read what worked** | Tell me what worked in my posts | `/linkedin-audit` | [audit](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/linkedin-audit/SKILL.md) |
+| **Write a post** | Write a LinkedIn post from my idea | `/linkedin-post` | [post](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/linkedin-post/SKILL.md) |
+| **Comment on someone's post** | Write a comment on this post | `/linkedin-comment` | [comment](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/linkedin-comment/SKILL.md) |
+| **Reply to my comments** | Reply to the comments on my post | `/linkedin-reply` | [reply](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/linkedin-reply/SKILL.md) |
+| **Score and fix my profile** | Score and fix my LinkedIn profile | `/linkedin-profile` | [profile](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/linkedin-profile/SKILL.md) |
+| **Plan my week** | Plan my week on LinkedIn | `/linkedin-plan` | [plan](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/linkedin-plan/SKILL.md) |
+| **Clean up a draft** | Clean up this draft before it goes out | `/linkedin-cleanup` | [cleanup](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/linkedin-cleanup/SKILL.md) |
+| **Build a document post** | Turn this into a carousel | `/linkedin-carousel` | [carousel](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/linkedin-carousel/SKILL.md) |
+| **Turn one long piece into a week of posts** | Turn my video or newsletter into a week of posts | `/linkedin-repurpose` | [repurpose](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/linkedin-repurpose/SKILL.md) |
+| **Write the invite and the follow-ups** | Write my connection note and follow-ups | `/linkedin-dm` | [dm](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/linkedin-dm/SKILL.md) |
+| **Sort my inbox** | Sort my LinkedIn inbox | `/linkedin-inbox` | [inbox](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/linkedin-inbox/SKILL.md) |
+| **Read what worked** | Tell me what worked in my posts | `/linkedin-audit` | [audit](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/linkedin-audit/SKILL.md) |
 <!-- directory:end -->
 
 ## Install, update and remove
@@ -65,25 +62,25 @@ Then type `/linkedin`. If another skill already uses that name, type `/linkedin:
 **Mac or Linux.** Paste this into Terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.0.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.1.0/install.sh | bash
 ```
 
 **Windows.** Paste this into PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.0.0/install.ps1 -OutFile "$env:TEMP\linkedin-install.ps1"; powershell -ExecutionPolicy Bypass -File "$env:TEMP\linkedin-install.ps1"
+irm https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.1.0/install.ps1 -OutFile "$env:TEMP\linkedin-install.ps1"; powershell -ExecutionPolicy Bypass -File "$env:TEMP\linkedin-install.ps1"
 ```
 
-You can read the [Mac and Linux installer](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/install.sh) or the
-[Windows installer](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/install.ps1) first. Each adds LinkedIn's own folders to
+You can read the [Mac and Linux installer](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/install.sh) or the
+[Windows installer](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/install.ps1) first. Each adds LinkedIn's own folders to
 your Claude Code skills and changes nothing else, and never replaces a skill that is not LinkedIn without asking you.
 
 Then open Claude Code and type `/linkedin`.
 
-**Update** to this version, 1.0.0 (Mac or Linux):
+**Update** to this version, 1.1.0 (Mac or Linux):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.0.0/install.sh | bash -s -- --update
+curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.1.0/install.sh | bash -s -- --update
 ```
 
 On Windows, add ` -Update` to the end of the Windows install line.
@@ -91,7 +88,7 @@ On Windows, add ` -Update` to the end of the Windows install line.
 **Another skill already uses `/linkedin`?** Install LinkedIn as `/bmac-linkedin` instead:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.0.0/install.sh | bash -s -- --name bmac-linkedin
+curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.1.0/install.sh | bash -s -- --name bmac-linkedin
 ```
 
 On Windows, add ` -Name bmac-linkedin` to the end of the Windows install line.
@@ -99,10 +96,10 @@ On Windows, add ` -Name bmac-linkedin` to the end of the Windows install line.
 **Remove it.** Nothing you made with it is ever touched.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.0.0/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.1.0/uninstall.sh | bash
 ```
 
-On Windows, run [uninstall.ps1](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/uninstall.ps1) the same way as the installer.
+On Windows, run [uninstall.ps1](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/uninstall.ps1) the same way as the installer.
 
 </details>
 
@@ -149,12 +146,12 @@ this page. To remove it, delete it in Claude's skill settings.
   your chat where there are no files.
 - **Sends:** nothing to us. LinkedIn has no server, no account, no analytics and no tracking. What you type goes only
   to the AI app you use, as it always does.
-- **Fetches:** started from the link, your AI reads the skill's instructions from this repository on GitHub. The
+- **Fetches:** when you start it from the link, your AI app opens this repository's files on GitHub. The
   install script downloads the release from GitHub. The skill's own helper scripts make no network requests.
 
 ## Free and open source
 
-Built by **[Brian MacDonald](https://github.com/bmacbuilds)**. [MIT license](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/LICENSE) · [Third-party notices](https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/NOTICE)
+Built by **[Brian MacDonald](https://github.com/bmacbuilds)**. [MIT license](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/LICENSE) · [Third-party notices](https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/NOTICE)
 
 LinkedIn is free. Any usage limits or plan requirements are those of the AI app you use. This project is not
 affiliated with Anthropic or OpenAI; Claude and ChatGPT are trademarks of their owners.

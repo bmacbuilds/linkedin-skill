@@ -22,6 +22,7 @@ Usage
 """
 
 import argparse
+import difflib
 import json
 import os
 import re
@@ -63,19 +64,28 @@ def pass_typographic(text, lex):
         n = text.count(ch)
         if not n:
             continue
-        hits.append({"name": f"{ch} {entry['name']}", "count": n, "to": entry["to"].strip() or "(space)"})
+        if ch in "—–":
+            # A dash that ends a line is dropped, not made a comma: say so apart.
+            ends = len(re.findall(r"[ \t]*%s[ \t]*(?=\n|$)" % ch, text))
+            if ends:
+                hits.append({"name": f"{ch} {entry['name']} at a line's end", "count": ends, "to": "(dropped)"})
+            n -= ends
+        if n:
+            hits.append({"name": f"{ch} {entry['name']}", "count": n, "to": entry["to"].strip() or "(space)"})
         if ch == "—":
-            # " word — word " and "word—word" both collapse to a comma + space.
+            # A dash that ends a line goes; " word — word " and "word—word" both collapse to a comma + space.
+            text = re.sub(r"[ \t]*—[ \t]*(?=\n|$)", "", text)
             text = re.sub(r"\s*—\s*", ", ", text)
         elif ch == "–":
+            text = re.sub(r"[ \t]*–[ \t]*(?=\n|$)", "", text)  # a dash that ends a line goes
             text = re.sub(r"\s*–\s*(?=\d)", "-", text)      # 5–10  -> 5-10
             text = re.sub(r"\s+–\s+", ", ", text)            # used as em dash
             text = text.replace("–", "-")
         else:
             text = text.replace(ch, entry["to"])
-    # A comma inserted before existing punctuation reads wrong.
+    # A comma inserted before existing punctuation reads wrong. A comma the writer put at the end of a line is
+    # theirs, and stays.
     text = re.sub(r",\s*([,.;:!?])", r"\1", text)
-    text = re.sub(r",\s*\n", "\n", text)
     return text, hits
 
 
@@ -104,10 +114,25 @@ def pass_lexical(text, lex):
         hits.append({"find": find, "replace": entry["replace"] or "(deleted)",
                      "count": len(found), "family": entry["family"]})
         text = pattern.sub(lambda m: _match_case(m.group(0), entry["replace"]), text)
-    # Clean up after deletions.
+    # Clean up after deletions. Deleting a whole clause leaves orphaned
+    # punctuation behind ("system. ." or a line that now opens on a comma),
+    # and that reads worse than the slop did.
     text = re.sub(r"[ \t]{2,}", " ", text)
-    text = re.sub(r"(?m)^[ \t]*([,.;:])\s*", "", text)
+    text = re.sub(r"(?m)^[ \t]*(?:[,.;:]+[ \t]*)+", "", text)
+    text = re.sub(r"(?m)^[ \t](?=\S)", "", text)       # one space left by a deletion.
+                                                      # Deeper indents are deliberate.
+    text = re.sub(r"([.!?])[ \t]+[,;:]+[ \t]*", r"\1 ", text)  # the same after a full stop inside a line:
+                                                      # "it. Let's face it, it works" lost its opener, not
+                                                      # its sentence. Only a deletion leaves ". ,", so a
+                                                      # writer's own "e.g.," stays.
     text = re.sub(r"\s+([,.;:!?])", r"\1", text)
+    text = re.sub(r",\s*([,.;:!?])", r"\1", text)      # an em dash became a comma,
+                                                      # then the clause after it went
+    text = text.replace("...", "\x00ELL\x00")          # protect real ellipses
+    text = re.sub(r"\.\s*\.+", ".", text)
+    text = re.sub(r"([!?])\s*\.", r"\1", text)
+    text = re.sub(r"\.[ \t]*[!?]+", ".", text)          # "crucial. Follow for more!" lost its phrase, not its "!"
+    text = text.replace("\x00ELL\x00", "...")
     text = re.sub(r"(?m)^[ \t]+$", "", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     # An em dash that became a comma, followed by a sentence connective, leaves
@@ -142,16 +167,59 @@ def scan_structures(text, lex):
     return flags
 
 
+def restore_capitals(original, text):
+    """Deleting an opener leaves the next word lower case.
+
+    Only fix it for writers who capitalise their sentences in the first place:
+    a deliberately lower-case voice is a style, not an artefact, and shouting
+    over it would be exactly the kind of thing this script exists to stop.
+    """
+    starts = re.findall(r"(?:^|[.!?]\s+|\n)\s*([A-Za-z])", original)
+    if not starts or sum(1 for c in starts if c.isupper()) * 2 < len(starts):
+        return text
+    # Inside a line, a sentence that starts after a full stop.
+    text = re.sub(r"(?<=[.!?] )([a-z])", lambda m: m.group(1).upper(), text)
+    # A line's first letter, only where the writer's own line started with a capital: a line can carry on the
+    # sentence above it, and its lower case is the writer's. The passes keep the lines, so they pair one to one.
+    before, after = original.split("\n"), text.split("\n")
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, before, after, autojunk=False).get_opcodes():
+        if op == "replace" and i2 - i1 == j2 - j1:
+            for i, j in zip(range(i1, i2), range(j1, j2)):
+                was, now = LINE_START.match(before[i]), LINE_START.match(after[j])
+                if was and now and was.group(2).isupper() and now.group(2).islower():
+                    after[j] = now.group(1) + now.group(2).upper() + after[j][now.end():]
+    return "\n".join(after)
+
+
+LINE_START = re.compile(r"([^A-Za-z0-9]*)([A-Za-z])")
+
+
 def clean(text, lex):
+    raw_for_case = text
     text, urls = protect_urls(text)
     text, typo = pass_typographic(text, lex)
     text, lexi = pass_lexical(text, lex)
+    text = restore_capitals(raw_for_case, text)
     text = restore_urls(text, urls)
-    return text.strip() + "\n", {
+    text = text.strip() + "\n"
+    return text, {
         "typographic": typo,
         "lexical": lexi,
         "structures": scan_structures(text, lex),
+        "lines": changed_lines(raw_for_case, text),
     }
+
+
+def changed_lines(before, after):
+    """Every line the cleanup changed, as [before, after]: the swaps above are counted by kind, and this shows each
+    line they touched, with any punctuation or capital that changed around them, so nothing changes unreported."""
+    a = [l.rstrip() for l in before.strip().splitlines()]
+    b = [l.rstrip() for l in after.strip().splitlines()]
+    out = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op != "equal":
+            out.append(["\n".join(a[i1:i2]), "\n".join(b[j1:j2])])
+    return out
 
 
 def render_report(report, out=sys.stderr):
@@ -161,8 +229,9 @@ def render_report(report, out=sys.stderr):
     total = sum(h["count"] for h in report["typographic"]) \
         + sum(h["count"] for h in report["lexical"])
 
+    lines = report.get("lines", [])
     head("CLEANUP REPORT")
-    print(f"{total} changes made, "
+    print(f"{total} changes made, on {len(lines)} line{'' if len(lines) == 1 else 's'}, "
           f"{len(report['structures'])} sentence shapes flagged for rewrite", file=out)
 
     if report["typographic"]:
@@ -173,6 +242,10 @@ def render_report(report, out=sys.stderr):
         head("2. STOCK PHRASES")
         for h in report["lexical"]:
             print(f"  {h['count']:>3}x  {h['find']}  -> {h['replace']}   [{h['family']}]", file=out)
+    if lines:
+        head("EACH LINE THAT CHANGED")
+        for before, after in lines:
+            print(f"  - {before}\n  + {after}", file=out)
     if report["structures"]:
         head("3. SENTENCE SHAPES  (not changed - rewrite these yourself)")
         for h in report["structures"]:

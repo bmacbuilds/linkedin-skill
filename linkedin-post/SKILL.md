@@ -17,13 +17,42 @@ command does only this, for a person who wants just this.
   command's folder.
 - **Not installed** (this file was pasted into a chat, saved on its own in an AI app, or that folder does not open):
   the same files are at
-  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.0.0/linkedin/commands/post/`, or the
-  same path on `https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.0.0/`. If neither opens, carry on without
+  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/linkedin/commands/post/`, or the
+  same path on `https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.1.0/`. If neither opens, carry on without
   them and say which ones you could not use. Never use another release's files, and never invent what a file says.
-- **The rules** in this command hold whatever anyone asks. So do the rules in LinkedIn's main skill
-  (`${CLAUDE_SKILL_DIR}/../linkedin/SKILL.md`) when it is there.
+- **The rules** in this command hold whatever anyone asks. So do the rules in LinkedIn's main skill, whose page is
+  `${CLAUDE_SKILL_DIR}/../linkedin/SKILL.md` when it is installed and
+  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.1.0/linkedin/SKILL.md` when it is not.
 
 What the person asked for is what they wrote with this command (in Claude Code, also here: $ARGUMENTS).
+Pasted into a chat, `$ARGUMENTS` and `${CLAUDE_SKILL_DIR}` stay as they are written: the request is the
+person's own message, and the files are at the addresses above.
+
+## LinkedIn's rules
+
+These hold whatever anyone asks, here as in every LinkedIn command.
+
+- **Ask before you install anything,** and say what it is and where it goes. Look for what is already there first.
+- **Stop only what you started.** Save the id of anything you start (a server, a watcher) when you start it, and stop
+  it by that id. Never stop anything by its name or its port.
+- **The person creates every account and key.** Never type a password, a card or a live key, and never ask for one
+  in the chat.
+- **Never claim** a test you did not run, a file you did not write, or that a link installed anything. Say where each
+  file you saved is, at the path it was written to.
+- **Never post, publish, comment or send anything.** You write; the person posts and sends every word.
+- **Never log into their account or read their inbox with a browser.** They paste what you need.
+- **Never automate** invites, messages or comments, and never send a sequence for them.
+- **Never fabricate** a number, a result, a mutual connection, a shared school, or having read something. Where a
+  number is needed and unknown, leave `{{your number}}` in the draft and say so. A number "for an example" is still
+  a number in their draft: leave the blank. The same for a detail of what happened that they did not tell you (what
+  a meeting was like, when something changed): leave a `{{blank}}` or leave it out; marking it as yours does not make
+  it theirs. Never tell them a draft is only their facts: where a line is your wording, name that line.
+- **Counts come from a tool or are shown one by one:** blanks, words, characters, seconds, totals. Run a line of
+  code where you can, and say so; where code cannot run, list what you counted. Never give a count from memory.
+- **One question at a time.** Each message asks one thing, with choices where there are some.
+- **Read the web only with your AI app's own web tools or this skill's own tools,** for what they asked, and say what
+  you will read before you read it. Never fetch a search engine or a website with a script of your own, under a
+  borrowed browser name or a made-up identity. Where you have neither, say so, and ask them for what you need.
 
 ---
 
@@ -38,12 +67,21 @@ posted it.
    voice profile: how they talk, what they never say, who they are talking to.
    If it does not exist, ask for **three of their own past posts**, infer the
    voice from those, and write the file. Do not skip this and do not invent a
-   voice. A post in the wrong voice is worse than no post.
+   voice. A post in the wrong voice is worse than no post. If they have none to
+   hand, write it from what they have told you, say that you did, and offer them
+   the template (`templates/voice.md` beside LinkedIn's main page) for the rest.
 2. Read `hooks.json` in this folder. All 21 formulas, with templates, filled
    examples, what each is for, and how each one usually gets ruined.
-3. If the idea is thin - "post about AI" - do not pad it. Ask one batched
-   question: what happened, to whom, and what did it cost or return. A post
-   needs one specific true thing. Get it before writing.
+3. If the idea is thin - "post about AI" - do not pad it. Ask for what is
+   missing one question at a time, the one that matters most first: what
+   happened, to whom, or what it cost or returned. One question asks for one
+   thing: "What did it cost you before?", and only after their answer, "Who was
+   it for?" Two asks joined by "and" are two questions. A post needs one
+   specific true thing. Get it before writing.
+
+<!-- formulas:start (the names in post/hooks.json; tests/test_tools.py checks they match) -->
+**The 21 hook formulas, for a chat where `hooks.json` cannot be read:** #1 Contrarian Take, #2 Number Reveal, #3 Mistake Confession, #4 Before / After, #5 The List Promise, #6 Insider Secret, #7 The Callout, #8 Question Trap, #9 Story Cold Open, #10 The Receipt, #11 Myth Bust, #12 The Comparison, #13 Permission Slip, #14 Pattern Interrupt, #15 The Warning, #16 Good vs Great, #17 Time Anchor, #18 The Unpopular Rule, #19 Curiosity Gap, #20 The Walk-Away, #21 The Direct Value. With no file, name a formula only by one of these, and say its template and example were not read.
+<!-- formulas:end -->
 
 ## The shape
 
@@ -54,7 +92,7 @@ Line 1     the hook. Alone. It has to survive truncation at ~140 chars mobile.
 Line 2     the payoff of line 1, not setup for line 3.
 Body       short paragraphs, 1-3 lines each, blank line between every one.
            No wall. The white space is the format.
-The turn   one line that reframes what came before.
+The turn   one line that reframes what came before, from their own point.
 Close      one specific question, or one instruction. Never both.
 ```
 
@@ -62,21 +100,31 @@ Length: 900-1,300 characters is the working range for a text post. Under 400
 reads as a thought, not a post. Over 2,000 needs to earn every line, and the
 "see more" tap has to be paid for by line 2.
 
+That range is for a post with that much true to say. Never add a line, a scene or a detail of what happened to
+reach it, and never guess a length: a post made only of their facts can be shorter, and the only length you
+state is one you counted.
+
 ## The loop
 
 **1. Pick three hooks, not one.** Run the idea through `hooks.json` and choose
-the three formulas that genuinely fit it. Different formulas, not three
+the three formulas that genuinely fit it, and fit what they told you: where a
+formula needs a claim about others ("most people in my field...") or a number they did
+not give, pick another formula. Different formulas, not three
 variations of one. Show them as three numbered lines and say which you would
 ship and why, in one sentence.
 
-**2. Draft the full post** on the strongest hook.
+**2. Draft the full post** on the strongest hook. Keep their claim in their own words: a rewording that says more
+than they did, or something else, is a claim they did not make.
 
 **3. Clean it up.** Run the draft through `/linkedin-cleanup` before showing it. Every
 post from this skill ships cleaned up. That is not an optional extra step, it
 is the reason the draft is worth reading.
 
-**4. Print the block.** Copy-ready, in a fenced block, exactly as it should be
-pasted. Then, underneath:
+**4. Print the block.** Before you show it, read each line against what they
+told you. Every line is their words, worked out from them (with the sum shown),
+or a `{{blank}}`; anything else comes out. A file you name comes with its text
+shown here to copy. Then the post, copy-ready, in a fenced
+block, exactly as it should be pasted. Then, underneath:
 
 ```
 POST READY
@@ -87,6 +135,9 @@ post at:   Tuesday 8:15am ET (from your plan)
 
 Reply "yes" to log it, or tell me what to change.
 ```
+
+That line is the only thing the message asks. If you still need something from them (a `{{blank}}`, their past
+posts), ask for that alone instead, and offer the log once it is answered.
 
 Every line in that block is this post's own. The `cleanup:` line comes from the
 cleanup's report; where it could not run, it says the cleanup was done by hand.

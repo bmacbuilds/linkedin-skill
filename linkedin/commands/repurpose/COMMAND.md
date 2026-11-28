@@ -50,6 +50,10 @@ Order them across the week so the strongest claim goes first, the story goes
 midweek, and the mechanism post goes last, when people who liked the earlier
 ones are watching for it.
 
+<!-- formulas:start (the names in post/hooks.json; tests/test_tools.py checks they match) -->
+**The 21 hook formulas, for a chat where `hooks.json` cannot be read:** #1 Contrarian Take, #2 Number Reveal, #3 Mistake Confession, #4 Before / After, #5 The List Promise, #6 Insider Secret, #7 The Callout, #8 Question Trap, #9 Story Cold Open, #10 The Receipt, #11 Myth Bust, #12 The Comparison, #13 Permission Slip, #14 Pattern Interrupt, #15 The Warning, #16 Good vs Great, #17 Time Anchor, #18 The Unpopular Rule, #19 Curiosity Gap, #20 The Walk-Away, #21 The Direct Value. With no file, name a formula only by one of these, and say its template and example were not read.
+<!-- formulas:end -->
+
 ## Output
 
 ```
