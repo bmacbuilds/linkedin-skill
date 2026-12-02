@@ -19,7 +19,7 @@ param(
 $ErrorActionPreference = "Stop"
 $Fallback = "bmac-linkedin"
 $ReleaseUrl = if ($env:LINKEDIN_RELEASE_URL) { $env:LINKEDIN_RELEASE_URL } else {
-  "https://github.com/bmacbuilds/linkedin-skill/archive/refs/tags/v1.3.0.zip" }
+  "https://github.com/bmacbuilds/linkedin-skill/archive/refs/tags/v1.4.0.zip" }
 $Marker = ".linkedin-install"
 $Commands = @("post", "comment", "reply", "profile", "plan", "cleanup", "carousel", "repurpose", "dm", "inbox", "audit")   # written by scripts/sync.py from skill.json
 
