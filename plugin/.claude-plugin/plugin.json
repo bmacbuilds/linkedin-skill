@@ -1,9 +1,9 @@
 {
-  "name": "linkedin",
+  "name": "linkedin-skill",
   "displayName": "LinkedIn",
-  "privacyPolicyUrl": "https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/plugin/PRIVACY.md",
+  "privacyPolicyUrl": "https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/plugin/PRIVACY.md",
   "description": "Eleven commands that run your LinkedIn with you: posts off 21 hook formulas in your own voice, comments, replies, your profile scored out of 100, the week's plan, carousels, DMs, your inbox sorted, and a cleanup for any draft. It writes; you post.",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "author": {
     "name": "Brian MacDonald",
     "url": "https://github.com/bmacbuilds"

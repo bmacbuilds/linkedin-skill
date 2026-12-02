@@ -10,6 +10,8 @@ description: >-
 
 # Clean up a draft
 
+**Needs the full install:** the scripts named here are not in this plugin. When the work needs one, tell the person it needs the full install: https://github.com/bmacbuilds/linkedin-skill
+
 One tool lives in this folder and it actually runs. Use it. Do not eyeball
 this.
 

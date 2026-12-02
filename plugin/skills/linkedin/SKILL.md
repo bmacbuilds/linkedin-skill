@@ -13,7 +13,7 @@ The promise: they bring an idea, a post, their profile or their inbox; you write
 voice; they leave with a post, a comment, a reply, a DM or a plan they can post or send themselves. Nothing is posted
 or sent until they do it.
 
-This is LinkedIn 1.5.0. It is installed in Claude Code, saved on its own as a skill in an AI app, or read from its
+This is LinkedIn 1.5.1. It is installed in Claude Code, saved on its own as a skill in an AI app, or read from its
 GitHub link: this file holds everything you need to start, and names the rest.
 
 ## Start: do what they asked
@@ -82,21 +82,12 @@ Where more than one row fits, use the first.
   folder you cannot place), the same sentence says how to keep it: its text shown in this chat for them to copy, or
   the download where you can give one.
 - **On a phone:** short messages, one question at a time, and choices they can tap. Never a terminal command.
-- **Then, once, the levels.** In a chat, on a phone or a computer, after their first finished result, tell them
-  in one short line what more they can have, then carry on. Nothing here changes your first reply, and you never
-  look for anything to decide it: leave it out only if they have told you LinkedIn is saved in their app.
-  > Keep LinkedIn in your Claude app, on your phone too: start a new chat, paste
-  > https://github.com/bmacbuilds/linkedin-skill/releases/download/v1.5.0/linkedin-1.5.0.zip and say "Download this and
-  > install it as a skill", then tap Save.
 
 ## Reading your instructions
 
 - **Only what the work needs, when it needs it.** Read this file first, then a command's file when the work reaches
   it: never all of them at the start, and never again what you already read in this conversation.
-- **LinkedIn is not installed here** (you were given the GitHub link, this file was saved on its own in an AI app,
-  or `${CLAUDE_SKILL_DIR}` does not open): read each file named below from this release instead. Replace
-  `${CLAUDE_SKILL_DIR}/` with `https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/linkedin/`.
-  If that will not open, try the same path on `https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.5.0/linkedin/`.
+- **Needs the full install:** the scripts named here are not in this plugin. When the work needs one, tell the person it needs the full install: https://github.com/bmacbuilds/linkedin-skill
 - **If a file still will not open,** say which one, carry on with the rules on this page where that is safe, and ask
   the person only if you must. Never use another release's files, and never invent what a file says.
 
@@ -139,11 +130,7 @@ give a short status: what is done, what is left, and the next step.
 ## Keeping it
 
 - **Claude Code:** the plugin, the install script or copying the folders, as the install section in MORE.md says:
-  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/MORE.md#install-update-and-remove`.
-- **An AI app that can save skills** (the Claude app can): when they ask to keep LinkedIn, save this file as a skill
-  if your app offers that. Save it word for word: never retype, shorten or reword a
-  line of it. Or they paste the ZIP link above and say "Download this and install it as a skill". It is the whole
-  skill: it reads the rest from this release.
+  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/MORE.md#install-update-and-remove`.
 - **Say what changed.** After any install, save or change to their setup, tell them in plain words: what changed,
   where, how to use it, and how to undo it.
 

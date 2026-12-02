@@ -1,6 +1,6 @@
 # LinkedIn
 
-**Eleven commands that run your LinkedIn with you: posts off 21 hook formulas in your own voice, comments, replies, your profile scored out of 100, the week's plan, carousels, DMs, your inbox sorted, and a cleanup for any draft. It writes; you post.** Free and open source, for Claude and ChatGPT. Version 1.5.0.
+**Eleven commands that run your LinkedIn with you: posts off 21 hook formulas in your own voice, comments, replies, your profile scored out of 100, the week's plan, carousels, DMs, your inbox sorted, and a cleanup for any draft. It writes; you post.** Free and open source, for Claude and ChatGPT. Version 1.5.1.
 
 No sign-up, no install and nothing sent to us.
 
@@ -10,17 +10,17 @@ the table links each one's own instructions.
 <!-- directory:start (written by scripts/sync.py) -->
 | What it does | Ask for | Command | Its instructions |
 | --- | --- | --- | --- |
-| **Write a post** | Write a LinkedIn post from my idea | `/linkedin-post` | [post](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/linkedin-post/SKILL.md) |
-| **Comment on someone's post** | Write a comment on this post | `/linkedin-comment` | [comment](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/linkedin-comment/SKILL.md) |
-| **Reply to my comments** | Reply to the comments on my post | `/linkedin-reply` | [reply](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/linkedin-reply/SKILL.md) |
-| **Score and fix my profile** | Score and fix my LinkedIn profile | `/linkedin-profile` | [profile](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/linkedin-profile/SKILL.md) |
-| **Plan my week** | Plan my week on LinkedIn | `/linkedin-plan` | [plan](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/linkedin-plan/SKILL.md) |
-| **Clean up a draft** | Clean up this draft before it goes out | `/linkedin-cleanup` | [cleanup](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/linkedin-cleanup/SKILL.md) |
-| **Build a document post** | Turn this into a carousel | `/linkedin-carousel` | [carousel](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/linkedin-carousel/SKILL.md) |
-| **Turn one long piece into a week of posts** | Turn my video or newsletter into a week of posts | `/linkedin-repurpose` | [repurpose](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/linkedin-repurpose/SKILL.md) |
-| **Write the invite and the follow-ups** | Write my connection note and follow-ups | `/linkedin-dm` | [dm](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/linkedin-dm/SKILL.md) |
-| **Sort my inbox** | Sort my LinkedIn inbox | `/linkedin-inbox` | [inbox](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/linkedin-inbox/SKILL.md) |
-| **Read what worked** | Tell me what worked in my posts | `/linkedin-audit` | [audit](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/linkedin-audit/SKILL.md) |
+| **Write a post** | Write a LinkedIn post from my idea | `/linkedin-post` | [post](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/linkedin-post/SKILL.md) |
+| **Comment on someone's post** | Write a comment on this post | `/linkedin-comment` | [comment](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/linkedin-comment/SKILL.md) |
+| **Reply to my comments** | Reply to the comments on my post | `/linkedin-reply` | [reply](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/linkedin-reply/SKILL.md) |
+| **Score and fix my profile** | Score and fix my LinkedIn profile | `/linkedin-profile` | [profile](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/linkedin-profile/SKILL.md) |
+| **Plan my week** | Plan my week on LinkedIn | `/linkedin-plan` | [plan](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/linkedin-plan/SKILL.md) |
+| **Clean up a draft** | Clean up this draft before it goes out | `/linkedin-cleanup` | [cleanup](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/linkedin-cleanup/SKILL.md) |
+| **Build a document post** | Turn this into a carousel | `/linkedin-carousel` | [carousel](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/linkedin-carousel/SKILL.md) |
+| **Turn one long piece into a week of posts** | Turn my video or newsletter into a week of posts | `/linkedin-repurpose` | [repurpose](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/linkedin-repurpose/SKILL.md) |
+| **Write the invite and the follow-ups** | Write my connection note and follow-ups | `/linkedin-dm` | [dm](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/linkedin-dm/SKILL.md) |
+| **Sort my inbox** | Sort my LinkedIn inbox | `/linkedin-inbox` | [inbox](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/linkedin-inbox/SKILL.md) |
+| **Read what worked** | Tell me what worked in my posts | `/linkedin-audit` | [audit](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/linkedin-audit/SKILL.md) |
 <!-- directory:end -->
 
 ## Install, update and remove
@@ -54,25 +54,25 @@ Then type `/linkedin`. If another skill already uses that name, type `/linkedin:
 **Mac or Linux.** Paste this into Terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.5.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.5.1/install.sh | bash
 ```
 
 **Windows.** Paste this into PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.5.0/install.ps1 -OutFile "$env:TEMP\linkedin-install.ps1"; powershell -ExecutionPolicy Bypass -File "$env:TEMP\linkedin-install.ps1"
+irm https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.5.1/install.ps1 -OutFile "$env:TEMP\linkedin-install.ps1"; powershell -ExecutionPolicy Bypass -File "$env:TEMP\linkedin-install.ps1"
 ```
 
-You can read the [Mac and Linux installer](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/install.sh) or the
-[Windows installer](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/install.ps1) first. Each adds LinkedIn's own folders to
+You can read the [Mac and Linux installer](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/install.sh) or the
+[Windows installer](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/install.ps1) first. Each adds LinkedIn's own folders to
 your Claude Code skills and changes nothing else, and never replaces a skill that is not LinkedIn without asking you.
 
 Then open Claude Code and type `/linkedin`.
 
-**Update** to this version, 1.5.0 (Mac or Linux):
+**Update** to this version, 1.5.1 (Mac or Linux):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.5.0/install.sh | bash -s -- --update
+curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.5.1/install.sh | bash -s -- --update
 ```
 
 On Windows, add ` -Update` to the end of the Windows install line.
@@ -80,7 +80,7 @@ On Windows, add ` -Update` to the end of the Windows install line.
 **Another skill already uses `/linkedin`?** Install LinkedIn as `/bmac-linkedin` instead:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.5.0/install.sh | bash -s -- --name bmac-linkedin
+curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.5.1/install.sh | bash -s -- --name bmac-linkedin
 ```
 
 On Windows, add ` -Name bmac-linkedin` to the end of the Windows install line.
@@ -88,10 +88,10 @@ On Windows, add ` -Name bmac-linkedin` to the end of the Windows install line.
 **Remove it.** Nothing you made with it is ever touched.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.5.0/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.5.1/uninstall.sh | bash
 ```
 
-On Windows, run [uninstall.ps1](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/uninstall.ps1) the same way as the installer.
+On Windows, run [uninstall.ps1](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/uninstall.ps1) the same way as the installer.
 
 </details>
 
@@ -143,7 +143,7 @@ this page. To remove it, delete it in Claude's skill settings.
 
 ## Free and open source
 
-Built by **[Brian MacDonald](https://github.com/bmacbuilds)**. [MIT license](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/LICENSE) · [Third-party notices](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.0/NOTICE)
+Built by **[Brian MacDonald](https://github.com/bmacbuilds)**. [MIT license](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/LICENSE) · [Third-party notices](https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/NOTICE)
 
 LinkedIn is free. Any usage limits or plan requirements are those of the AI app you use. This project is not
 affiliated with Anthropic or OpenAI; Claude and ChatGPT are trademarks of their owners.
