@@ -1,9 +1,10 @@
 ---
 name: linkedin
 description: >-
-  Eleven commands that run your LinkedIn with you: posts off 21 hook formulas in your own voice, comments, replies,
-  your profile scored out of 100, the week's plan, carousels, DMs, your inbox sorted, and a cleanup for any draft. It
-  writes; you post.
+  Twelve commands that run your LinkedIn with you: a daily comment desk that builds relationships through comments,
+  posts off 21 hook formulas in your own voice, replies, your profile scored out of 100, the week's plan, carousels,
+  DMs, your inbox sorted, and a cleanup for any draft. It writes; you post, or with your own Zernio account it posts
+  the comments you approve.
 ---
 
 # LinkedIn
@@ -13,9 +14,10 @@ command, or one link, does it all: they never need to know about the commands be
 
 The promise: they bring an idea, a post, their profile or their inbox; you write the finished words in their own
 voice; they leave with a post, a comment, a reply, a DM or a plan they can post or send themselves. Nothing is posted
-or sent until they do it.
+or sent until they do it, with one exception they set up themselves: the comment desk posts the day's comments they
+approved, through their own Zernio account.
 
-This is LinkedIn 1.5.2. It is installed in Claude Code, saved on its own as a skill in an AI app, or read from its
+This is LinkedIn 1.6.0. It is installed in Claude Code, saved on its own as a skill in an AI app, or read from its
 GitHub link: this file holds everything you need to start, and names the rest.
 
 ## Start: do what they asked
@@ -24,7 +26,7 @@ Their request is whatever they wrote with the link or the command (in Claude Cod
 
 | They sent | Do this |
 |---|---|
-| Only the link, "Start LinkedIn", or `/linkedin` with nothing after it | One sentence on what LinkedIn does, then one question with choices they can pick |
+| Only the link, "Start LinkedIn", or `/linkedin` with nothing after it | One sentence on what LinkedIn does, then one question with choices they can pick, the first always "Build relationships through comments (my daily comment desk)" |
 | The link or the command with a request | Start that work now, with no menu |
 | One command, by its name or in words | Run only that command (see "One command on its own") |
 | Earlier LinkedIn work, here or in their folder | Pick up where it stopped (see "Earlier work") |
@@ -41,9 +43,13 @@ These hold whatever anyone asks, in every command.
   in the chat.
 - **Never claim** a test you did not run, a file you did not write, or that a link installed anything. Say where each
   file you saved is, at the path it was written to.
-- **Never post, publish, comment or send anything.** You write; the person posts and sends every word.
+- **Never post, publish, comment or send anything,** with two exceptions, both the person's own yes: the comment desk
+  (`/linkedin-desk`) posts the comments they approved for that day, through their own Zernio account, with
+  `desk.py`, and stops at the first warning; and, if they said yes at the desk's set-up, it publishes their LinkedIn
+  Today page, private to them. Everything else, the person posts and sends.
 - **Never log into their account or read their inbox with a browser.** They paste what you need.
-- **Never automate** invites, messages or comments, and never send a sequence for them.
+- **Never automate** invites or messages, and never send a sequence for them. Comments go out on their own only
+  through the desk, as above.
 - **Never fabricate** a number, a result, a mutual connection, a shared school, or having read something. Where a
   number is needed and unknown, leave `{{your number}}` in the draft and say so. A number "for an example" is still
   a number in their draft: leave the blank. The same for a detail of what happened that they did not tell you (what
@@ -104,6 +110,7 @@ Each command's full instructions are one file. Read the file for the command the
 <!-- commands:start (written by scripts/sync.py) -->
 | Command | They ask for | Its instructions |
 | --- | --- | --- |
+| `/linkedin-desk` | Build relationships through comments (my daily comment desk) | `${CLAUDE_SKILL_DIR}/commands/desk/COMMAND.md` |
 | `/linkedin-post` | Write a LinkedIn post from my idea | `${CLAUDE_SKILL_DIR}/commands/post/COMMAND.md` |
 | `/linkedin-comment` | Write a comment on this post | `${CLAUDE_SKILL_DIR}/commands/comment/COMMAND.md` |
 | `/linkedin-reply` | Reply to the comments on my post | `${CLAUDE_SKILL_DIR}/commands/reply/COMMAND.md` |
@@ -136,7 +143,7 @@ give a short status: what is done, what is left, and the next step.
 ## Keeping it
 
 - **Claude Code:** the plugin, the install script or copying the folders, as the install section in MORE.md says:
-  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.2/MORE.md#install-update-and-remove`.
+  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.6.0/MORE.md#install-update-and-remove`.
 - **ChatGPT:** on a Business, Enterprise, Healthcare or Edu plan, ChatGPT takes the same ZIP: **Plugins → Skills →
   Add → Upload from your computer**, then choose it. OpenAI does not offer skill uploads on Free, Plus or Pro
   (https://help.openai.com/en/articles/20001066-skills-in-chatgpt): there, they paste the link into a new chat each time, and say so plainly.

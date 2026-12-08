@@ -2,7 +2,7 @@
 # Removes LinkedIn: only the skill folders our installer marked as ours. Nothing you made with it is ever touched.
 set -euo pipefail
 MARKER=".linkedin-install"
-COMMANDS="post comment reply profile plan cleanup carousel repurpose dm inbox audit"   # written by scripts/sync.py from skill.json
+COMMANDS="desk post comment reply profile plan cleanup carousel repurpose dm inbox audit"   # written by scripts/sync.py from skill.json
 removed=0
 for base in linkedin bmac-linkedin; do
   for name in "$base" $(for s in $COMMANDS; do printf '%s-%s ' "$base" "$s"; done); do

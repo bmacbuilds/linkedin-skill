@@ -84,11 +84,14 @@ is the reason the draft is worth reading.
 **4. Print the block.** Before you show it, read each line against what they
 told you. Every line is their words, worked out from them (with the sum shown),
 a `{{blank}}`, or one of your joining lines; anything else comes out. Under the
-block, list every line of yours, the hooks you reworded included. The message that
+block, list every line of yours, the hooks you reworded included, as one line
+that starts "My wording:" and quotes each of those lines, and says nothing about
+the others. The message that
 shows a draft holds only these, in this order: the hooks (first draft only), the
 post, the block below, that list, the files line when you saved a file (in the main
 page's words, exactly), and its one ask. Nothing else: never "everything else is
-yours" or "I added nothing", never a note on why it is short, never a figure or past
+yours", "the rest is your facts", "your facts in your words" or "I added nothing",
+never a note on why it is short, never a figure or past
 posts that would help, never how long it will be once a blank is filled. A file you name comes with its text
 shown here to copy. Then the post, copy-ready, in a fenced
 block, exactly as it should be pasted. Then, underneath:

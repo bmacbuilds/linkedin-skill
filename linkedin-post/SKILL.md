@@ -17,12 +17,12 @@ command does only this, for a person who wants just this.
   command's folder.
 - **Not installed** (this file was pasted into a chat, saved on its own in an AI app, or that folder does not open):
   the same files are at
-  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.2/linkedin/commands/post/`, or the
-  same path on `https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.5.2/`. If neither opens, carry on without
+  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.6.0/linkedin/commands/post/`, or the
+  same path on `https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.6.0/`. If neither opens, carry on without
   them and say which ones you could not use. Never use another release's files, and never invent what a file says.
 - **The rules** in this command hold whatever anyone asks. So do the rules in LinkedIn's main skill, whose page is
   `${CLAUDE_SKILL_DIR}/../linkedin/SKILL.md` when it is installed and
-  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.2/linkedin/SKILL.md` when it is not.
+  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.6.0/linkedin/SKILL.md` when it is not.
 - **Another command's work.** When they ask for something another LinkedIn command does, read that command's
   instructions, `${CLAUDE_SKILL_DIR}/../linkedin/commands/<its name>/COMMAND.md` (the same path in this release when
   it is not installed), and do it here, in this conversation. Never tell them to type the command to get it.
@@ -42,9 +42,13 @@ These hold whatever anyone asks, here as in every LinkedIn command.
   in the chat.
 - **Never claim** a test you did not run, a file you did not write, or that a link installed anything. Say where each
   file you saved is, at the path it was written to.
-- **Never post, publish, comment or send anything.** You write; the person posts and sends every word.
+- **Never post, publish, comment or send anything,** with two exceptions, both the person's own yes: the comment desk
+  (`/linkedin-desk`) posts the comments they approved for that day, through their own Zernio account, with
+  `desk.py`, and stops at the first warning; and, if they said yes at the desk's set-up, it publishes their LinkedIn
+  Today page, private to them. Everything else, the person posts and sends.
 - **Never log into their account or read their inbox with a browser.** They paste what you need.
-- **Never automate** invites, messages or comments, and never send a sequence for them.
+- **Never automate** invites or messages, and never send a sequence for them. Comments go out on their own only
+  through the desk, as above.
 - **Never fabricate** a number, a result, a mutual connection, a shared school, or having read something. Where a
   number is needed and unknown, leave `{{your number}}` in the draft and say so. A number "for an example" is still
   a number in their draft: leave the blank. The same for a detail of what happened that they did not tell you (what
@@ -143,11 +147,14 @@ is the reason the draft is worth reading.
 **4. Print the block.** Before you show it, read each line against what they
 told you. Every line is their words, worked out from them (with the sum shown),
 a `{{blank}}`, or one of your joining lines; anything else comes out. Under the
-block, list every line of yours, the hooks you reworded included. The message that
+block, list every line of yours, the hooks you reworded included, as one line
+that starts "My wording:" and quotes each of those lines, and says nothing about
+the others. The message that
 shows a draft holds only these, in this order: the hooks (first draft only), the
 post, the block below, that list, the files line when you saved a file (in the main
 page's words, exactly), and its one ask. Nothing else: never "everything else is
-yours" or "I added nothing", never a note on why it is short, never a figure or past
+yours", "the rest is your facts", "your facts in your words" or "I added nothing",
+never a note on why it is short, never a figure or past
 posts that would help, never how long it will be once a blank is filled. A file you name comes with its text
 shown here to copy. Then the post, copy-ready, in a fenced
 block, exactly as it should be pasted. Then, underneath:

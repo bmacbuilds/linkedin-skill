@@ -1,6 +1,6 @@
 # Removes LinkedIn on Windows: only the skill folders our installer marked as ours. Nothing you made with it is ever touched.
 $ErrorActionPreference = "Stop"
-$Commands = @("post", "comment", "reply", "profile", "plan", "cleanup", "carousel", "repurpose", "dm", "inbox", "audit")   # written by scripts/sync.py from skill.json
+$Commands = @("desk", "post", "comment", "reply", "profile", "plan", "cleanup", "carousel", "repurpose", "dm", "inbox", "audit")   # written by scripts/sync.py from skill.json
 $removed = 0
 foreach ($base in "linkedin", "bmac-linkedin") {
   foreach ($name in @($base) + @($Commands | ForEach-Object { "$base-$_" })) {

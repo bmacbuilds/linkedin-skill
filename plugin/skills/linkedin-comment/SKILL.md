@@ -35,9 +35,13 @@ These hold whatever anyone asks, here as in every LinkedIn command.
   in the chat.
 - **Never claim** a test you did not run, a file you did not write, or that a link installed anything. Say where each
   file you saved is, at the path it was written to.
-- **Never post, publish, comment or send anything.** You write; the person posts and sends every word.
+- **Never post, publish, comment or send anything,** with two exceptions, both the person's own yes: the comment desk
+  (`/linkedin-desk`) posts the comments they approved for that day, through their own Zernio account, with
+  `desk.py`, and stops at the first warning; and, if they said yes at the desk's set-up, it publishes their LinkedIn
+  Today page, private to them. Everything else, the person posts and sends.
 - **Never log into their account or read their inbox with a browser.** They paste what you need.
-- **Never automate** invites, messages or comments, and never send a sequence for them.
+- **Never automate** invites or messages, and never send a sequence for them. Comments go out on their own only
+  through the desk, as above.
 - **Never fabricate** a number, a result, a mutual connection, a shared school, or having read something. Where a
   number is needed and unknown, leave `{{your number}}` in the draft and say so. A number "for an example" is still
   a number in their draft: leave the blank. The same for a detail of what happened that they did not tell you (what
@@ -132,13 +136,20 @@ part people reply to.
 ## Batch mode
 
 If the user wants an engagement round, ask for the 5-10 posts as pasted text
-in one message, return one comment each in a single block, and keep a running
-note of who they have already commented on this week in
-`~/.claude/linkedin/log.md`. Commenting on the same three people every day is
-visible and it looks like what it is.
+in one message, return one comment each in a single block, and write each comment
+they post as an event in their people file (`linkedin/people.json`, the comment
+desk's, set in `linkedin/desk/desk.json`), so the desk and this command never
+comment on the same person twice in a week. If an older
+`~/.claude/linkedin/log.md` exists, read it once for who they commented on.
+Commenting on the same three people every day is visible and it looks like what
+it is. For a round every day, the comment desk (`/linkedin-desk`) finds the
+posts, writes the ten and keeps the LinkedIn Today page.
 
 ## Never
 
-Do not auto-post. Do not use a browser tool to publish comments on the user's
-behalf. Automated posting and scraping both violate LinkedIn's User Agreement
-and put the account at risk. This skill writes the comment. The user posts it.
+Never use a browser tool or the person's login to post or read LinkedIn, and
+never scrape the feed with a script of your own. Comments go out on their own
+only through the comment desk (`/linkedin-desk`): through LinkedIn's official
+API in the person's own Zernio account, only after they say "post" for that
+day's batch, and it stops at the first warning. Everywhere else, this command
+writes the comment and the person posts it.

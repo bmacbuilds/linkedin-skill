@@ -19,9 +19,9 @@ param(
 $ErrorActionPreference = "Stop"
 $Fallback = "bmac-linkedin"
 $ReleaseUrl = if ($env:LINKEDIN_RELEASE_URL) { $env:LINKEDIN_RELEASE_URL } else {
-  "https://github.com/bmacbuilds/linkedin-skill/archive/refs/tags/v1.5.2.zip" }
+  "https://github.com/bmacbuilds/linkedin-skill/archive/refs/tags/v1.6.0.zip" }
 $Marker = ".linkedin-install"
-$Commands = @("post", "comment", "reply", "profile", "plan", "cleanup", "carousel", "repurpose", "dm", "inbox", "audit")   # written by scripts/sync.py from skill.json
+$Commands = @("desk", "post", "comment", "reply", "profile", "plan", "cleanup", "carousel", "repurpose", "dm", "inbox", "audit")   # written by scripts/sync.py from skill.json
 
 function Fail($why) { Write-Error "LinkedIn was not installed: $why" -ErrorAction Continue; throw "stop" }
 function Ask($question) {

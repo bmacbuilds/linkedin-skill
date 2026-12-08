@@ -35,9 +35,13 @@ These hold whatever anyone asks, here as in every LinkedIn command.
   in the chat.
 - **Never claim** a test you did not run, a file you did not write, or that a link installed anything. Say where each
   file you saved is, at the path it was written to.
-- **Never post, publish, comment or send anything.** You write; the person posts and sends every word.
+- **Never post, publish, comment or send anything,** with two exceptions, both the person's own yes: the comment desk
+  (`/linkedin-desk`) posts the comments they approved for that day, through their own Zernio account, with
+  `desk.py`, and stops at the first warning; and, if they said yes at the desk's set-up, it publishes their LinkedIn
+  Today page, private to them. Everything else, the person posts and sends.
 - **Never log into their account or read their inbox with a browser.** They paste what you need.
-- **Never automate** invites, messages or comments, and never send a sequence for them.
+- **Never automate** invites or messages, and never send a sequence for them. Comments go out on their own only
+  through the desk, as above.
 - **Never fabricate** a number, a result, a mutual connection, a shared school, or having read something. Where a
   number is needed and unknown, leave `{{your number}}` in the draft and say so. A number "for an example" is still
   a number in their draft: leave the blank. The same for a detail of what happened that they did not tell you (what
