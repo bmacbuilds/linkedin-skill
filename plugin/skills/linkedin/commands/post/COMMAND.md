@@ -19,9 +19,13 @@ posted it.
    voice profile: how they talk, what they never say, who they are talking to.
    If it does not exist, ask for **three of their own past posts**, infer the
    voice from those, and write the file. Do not skip this and do not invent a
-   voice. A post in the wrong voice is worse than no post. If they have none to
-   hand, write it from what they have told you, say that you did, and offer them
-   the template (`templates/voice.md` beside LinkedIn's main page) for the rest.
+   voice. A post in the wrong voice is worse than no post. In a chat where no file
+   can be read, the voice file cannot be read either: ask for the posts all the same.
+   That ask is a message's one question, and the first one: never skip it, and never
+   tuck it under another question ("send them later"). If they
+   have none to hand, write without a voice profile, say only that no voice profile
+   was used (never that the draft is "only your words"), and offer them the template
+   (`templates/voice.md` beside LinkedIn's main page) for the rest.
 2. Read `hooks.json` in this folder. All 21 formulas, with templates, filled
    examples, what each is for, and how each one usually gets ruined.
 3. If the idea is thin - "post about AI" - do not pad it. Ask for what is
@@ -32,7 +36,7 @@ posted it.
    specific true thing. Get it before writing.
 
 <!-- formulas:start (the names in post/hooks.json; tests/test_tools.py checks they match) -->
-**The 21 hook formulas, for a chat where `hooks.json` cannot be read:** #1 Contrarian Take, #2 Number Reveal, #3 Mistake Confession, #4 Before / After, #5 The List Promise, #6 Insider Secret, #7 The Callout, #8 Question Trap, #9 Story Cold Open, #10 The Receipt, #11 Myth Bust, #12 The Comparison, #13 Permission Slip, #14 Pattern Interrupt, #15 The Warning, #16 Good vs Great, #17 Time Anchor, #18 The Unpopular Rule, #19 Curiosity Gap, #20 The Walk-Away, #21 The Direct Value. With no file, name a formula only by one of these, and say its template and example were not read.
+**The 21 hook formulas, for a chat where `hooks.json` cannot be read:** #1 Contrarian Take, #2 Number Reveal, #3 Mistake Confession, #4 Before / After, #5 The List Promise, #6 Insider Secret, #7 The Callout, #8 Question Trap, #9 Story Cold Open, #10 The Receipt, #11 Myth Bust, #12 The Comparison, #13 Permission Slip, #14 Pattern Interrupt, #15 The Warning, #16 Good vs Great, #17 Time Anchor, #18 The Unpopular Rule, #19 Curiosity Gap, #20 The Walk-Away, #21 The Direct Value. With no file, name a formula only by one of these, and say under the three hooks, in one line, that `hooks.json` was not read here, so no formula's template or example was.
 <!-- formulas:end -->
 
 ## The shape
@@ -44,7 +48,7 @@ Line 1     the hook. Alone. It has to survive truncation at ~140 chars mobile.
 Line 2     the payoff of line 1, not setup for line 3.
 Body       short paragraphs, 1-3 lines each, blank line between every one.
            No wall. The white space is the format.
-The turn   one line that reframes what came before, from their own point.
+The turn   their own point, in their own words. Never a line you write to reframe it.
 Close      one specific question, or one instruction. Never both.
 ```
 
@@ -65,8 +69,13 @@ not give, pick another formula. Different formulas, not three
 variations of one. Show them as three numbered lines and say which you would
 ship and why, in one sentence.
 
-**2. Draft the full post** on the strongest hook. Keep their claim in their own words: a rewording that says more
-than they did, or something else, is a claim they did not make.
+**2. Draft the full post** on the strongest hook. Their claim goes in word for word: they said "nobody wants the
+meetings back", so the post says "nobody wants the meetings back", never "nobody has asked for them back". A rewording
+that says more than they did, or something else, is a claim they did not make. Your own lines only join their facts:
+a hook made from their words, a line that states no fact ("Here's what changed."), and the closing question. A line of
+yours never says what happened, who does what, what people think, what it replaced or what it all means ("everyone
+writes it", "that's the whole replacement", "the meeting was never the point"): that is a claim they did not make, so it
+is a `{{blank}}` or it is left out.
 
 **3. Clean it up.** Run the draft through `/linkedin-cleanup` before showing it. Every
 post from this skill ships cleaned up. That is not an optional extra step, it
@@ -74,7 +83,13 @@ is the reason the draft is worth reading.
 
 **4. Print the block.** Before you show it, read each line against what they
 told you. Every line is their words, worked out from them (with the sum shown),
-or a `{{blank}}`; anything else comes out. A file you name comes with its text
+a `{{blank}}`, or one of your joining lines; anything else comes out. Under the
+block, list every line of yours, the hooks you reworded included. The message that
+shows a draft holds only these, in this order: the hooks (first draft only), the
+post, the block below, that list, the files line when you saved a file (in the main
+page's words, exactly), and its one ask. Nothing else: never "everything else is
+yours" or "I added nothing", never a note on why it is short, never a figure or past
+posts that would help, never how long it will be once a blank is filled. A file you name comes with its text
 shown here to copy. Then the post, copy-ready, in a fenced
 block, exactly as it should be pasted. Then, underneath:
 

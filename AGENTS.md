@@ -1,6 +1,6 @@
 # LinkedIn
 
-**Eleven commands that run your LinkedIn with you: posts off 21 hook formulas in your own voice, comments, replies, your profile scored out of 100, the week's plan, carousels, DMs, your inbox sorted, and a cleanup for any draft. It writes; you post.** Free and open source, for Claude and ChatGPT. Version 1.5.1.
+**Eleven commands that run your LinkedIn with you: posts off 21 hook formulas in your own voice, comments, replies, your profile scored out of 100, the week's plan, carousels, DMs, your inbox sorted, and a cleanup for any draft. It writes; you post.** Free and open source, for Claude and ChatGPT. Version 1.5.2.
 
 ## Use it right here
 
@@ -11,7 +11,7 @@ Paste this link into Claude or ChatGPT, then pick one, or say what you want in y
 3. **Show me what LinkedIn can do.**
 
 LinkedIn's instructions are one plain text file, if you want to read them first:
-https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.5.1/linkedin/SKILL.md
+https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.5.2/linkedin/SKILL.md
 
 No sign-up, no install and nothing sent to us.
 

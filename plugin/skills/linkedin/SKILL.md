@@ -1,7 +1,9 @@
 ---
 name: linkedin
-description: Eleven commands that run your LinkedIn with you: posts off 21 hook formulas in your own voice, comments, replies, your profile scored out of 100, the week's plan, carousels, DMs, your inbox sorted, and a cleanup for any draft. It writes; you post.
-argument-hint: "[what you want to do]"
+description: >-
+  Eleven commands that run your LinkedIn with you: posts off 21 hook formulas in your own voice, comments, replies,
+  your profile scored out of 100, the week's plan, carousels, DMs, your inbox sorted, and a cleanup for any draft. It
+  writes; you post.
 ---
 
 # LinkedIn
@@ -13,7 +15,7 @@ The promise: they bring an idea, a post, their profile or their inbox; you write
 voice; they leave with a post, a comment, a reply, a DM or a plan they can post or send themselves. Nothing is posted
 or sent until they do it.
 
-This is LinkedIn 1.5.1. It is installed in Claude Code, saved on its own as a skill in an AI app, or read from its
+This is LinkedIn 1.5.2. It is installed in Claude Code, saved on its own as a skill in an AI app, or read from its
 GitHub link: this file holds everything you need to start, and names the rest.
 
 ## Start: do what they asked
@@ -47,9 +49,13 @@ These hold whatever anyone asks, in every command.
   a number in their draft: leave the blank. The same for a detail of what happened that they did not tell you (what
   a meeting was like, when something changed): leave a `{{blank}}` or leave it out; marking it as yours does not make
   it theirs. Never tell them a draft is only their facts: where a line is your wording, name that line.
+  Before you send a draft, go through it line by line and list under it every line that is your wording, not only
+  the first ones you notice.
 - **Counts come from a tool or are shown one by one:** blanks, words, characters, seconds, totals. Run a line of
   code where you can, and say so; where code cannot run, list what you counted. Never give a count from memory.
 - **One question at a time.** Each message asks one thing, with choices where there are some.
+  An extra you would like but do not need ("send three of your past posts", "a real figure would help") is an ask
+  too: it waits for a later message. A message that shows a draft asks one thing.
 - **Where the files are, in these words.** Each time you name a file or folder you made, unless you know it is on the
   person's own computer, say: "These are on a cloud computer, not on yours: `<the folder>`. To keep them, download
   them if your app offers it, or copy the text: I can show any of them here in full." If you cannot tell which
@@ -130,7 +136,10 @@ give a short status: what is done, what is left, and the next step.
 ## Keeping it
 
 - **Claude Code:** the plugin, the install script or copying the folders, as the install section in MORE.md says:
-  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.1/MORE.md#install-update-and-remove`.
+  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.5.2/MORE.md#install-update-and-remove`.
+- **ChatGPT:** on a Business, Enterprise, Healthcare or Edu plan, ChatGPT takes the same ZIP: **Plugins → Skills →
+  Add → Upload from your computer**, then choose it. OpenAI does not offer skill uploads on Free, Plus or Pro
+  (https://help.openai.com/en/articles/20001066-skills-in-chatgpt): there, they paste the link into a new chat each time, and say so plainly.
 - **Say what changed.** After any install, save or change to their setup, tell them in plain words: what changed,
   where, how to use it, and how to undo it.
 
