@@ -17,7 +17,7 @@ voice; they leave with a post, a comment, a reply, a DM or a plan they can post 
 or sent until they do it, with one exception they set up themselves: the comment desk posts the day's comments they
 approved, through their own Zernio account.
 
-This is LinkedIn 1.6.0. It is installed in Claude Code, saved on its own as a skill in an AI app, or read from its
+This is LinkedIn 1.6.1. It is installed in Claude Code, saved on its own as a skill in an AI app, or read from its
 GitHub link: this file holds everything you need to start, and names the rest.
 
 ## Start: do what they asked
@@ -143,7 +143,7 @@ give a short status: what is done, what is left, and the next step.
 ## Keeping it
 
 - **Claude Code:** the plugin, the install script or copying the folders, as the install section in MORE.md says:
-  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.6.0/MORE.md#install-update-and-remove`.
+  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.6.1/MORE.md#install-update-and-remove`.
 - **ChatGPT:** on a Business, Enterprise, Healthcare or Edu plan, ChatGPT takes the same ZIP: **Plugins → Skills →
   Add → Upload from your computer**, then choose it. OpenAI does not offer skill uploads on Free, Plus or Pro
   (https://help.openai.com/en/articles/20001066-skills-in-chatgpt): there, they paste the link into a new chat each time, and say so plainly.

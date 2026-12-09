@@ -14,7 +14,7 @@ set -euo pipefail
 
 NAME="linkedin"
 FALLBACK="bmac-linkedin"
-RELEASE_URL="${LINKEDIN_RELEASE_URL:-https://github.com/bmacbuilds/linkedin-skill/archive/refs/tags/v1.6.0.tar.gz}"
+RELEASE_URL="${LINKEDIN_RELEASE_URL:-https://github.com/bmacbuilds/linkedin-skill/archive/refs/tags/v1.6.1.tar.gz}"
 MARKER=".linkedin-install"
 COMMANDS="desk post comment reply profile plan cleanup carousel repurpose dm inbox audit"   # written by scripts/sync.py from skill.json
 FROM="" UPDATE=0 REPLACE=0 ASSUME_YES=0

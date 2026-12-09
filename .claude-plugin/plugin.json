@@ -1,7 +1,7 @@
 {
   "name": "linkedin",
   "description": "Eleven commands that run your LinkedIn with you: posts off 21 hook formulas in your own voice, comments, replies, your profile scored out of 100, the week's plan, carousels, DMs, your inbox sorted, and a cleanup for any draft. It writes; you post.",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "author": {
     "name": "Brian MacDonald",
     "url": "https://github.com/bmacbuilds"
