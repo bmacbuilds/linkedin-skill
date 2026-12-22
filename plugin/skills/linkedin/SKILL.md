@@ -17,7 +17,7 @@ voice; they leave with a post, a comment, a reply, a DM or a plan they can post 
 or sent until they do it, with one exception they set up themselves: the comment desk posts the day's comments they
 approved, through their own Zernio account.
 
-This is LinkedIn 1.6.4. It is installed in Claude Code, saved on its own as a skill in an AI app, or read from its
+This is LinkedIn 1.6.5. It is installed in Claude Code, saved on its own as a skill in an AI app, or read from its
 GitHub link: this file holds everything you need to start, and names the rest.
 
 ## Start: do what they asked
@@ -55,19 +55,42 @@ These hold whatever anyone asks, in every command.
   a number in their draft: leave the blank. The same for a detail of what happened that they did not tell you (what
   a meeting was like, when something changed): leave a `{{blank}}` or leave it out; marking it as yours does not make
   it theirs. Never tell them a draft is only their facts: where a line is your wording, name that line.
-  Before you send a draft, go through it line by line and list under it every line that is your wording, not only
-  the first ones you notice.
+  Before you send a draft, go through it line by line and name under it every line that is your wording, not only
+  the first ones you notice: by its place ("the hook and the closing question") wherever quoting it would show
+  the draft twice.
 - **Counts come from a tool or are shown one by one:** blanks, words, characters, seconds, totals. Run a line of
   code where you can, and say so; where code cannot run, list what you counted. Never give a count from memory.
+  A draft's length is the one count shown as its total alone ("412 characters"): count it line by line first, and
+  show the lines' counts only when they ask.
 - **One question at a time.** Each message asks one thing, with choices where there are some.
   An extra you would like but do not need ("send three of your past posts", "a real figure would help") is an ask
   too: it waits for a later message. A message that shows a draft asks one thing.
 - **Where the files are, in these words.** When you name a file or folder you made, unless you know it is on the
-  person's own computer, say: "These are on a cloud computer, not on yours: `<the folder>`. To keep them, download
-  them if your app offers it, or copy the text: I can show any of them here in full." If you cannot tell which
-  computer it is, say "may not be on your computer" in place of "on a cloud computer, not on yours". Say it the
-  first time you make a file in a conversation, and again when you hand the finished work over. In between, the
-  file's name is enough. Never name a download or a ZIP that does not exist yet.
+  person's own computer, name the file first, then where it is and how to keep it: "I saved today's comments as
+  `linkedin/desk/today.json`. That file may not be on your computer. To keep it, download it if your app offers
+  it, or copy the text: I can show it here in full." Say "is on a cloud computer, not on yours" in place of "may
+  not be on your computer" only when you know it is one. A folder under `/tmp`, or one you cannot place, always
+  gets "may not be on your computer", never "on a cloud computer". Give the folder by its short name
+  (`linkedin/desk/`), never a long path. Say it the first time you make a file in a conversation, and again when
+  you hand the finished work over. In between, the file's name is enough. Never name a download or a ZIP that does
+  not exist yet. Asked how to get a file onto their phone or computer, never describe buttons you cannot see: ask
+  once "Is this your own computer?", then give that case's steps (their own computer: the folder to open; a cloud
+  computer: download it from the app if it offers a download, or ask for the file's text or a ZIP).
+- **One notes block, for every command.** Where their notes are not files on their own computer, hand them back as
+  this block when a piece of work is finished: always this name and these lines, only the ones that hold something,
+  each in the person's own words. Their posts and the comment desk share it. A block they paste is their notes:
+  read it first, never ask again for anything in it, and hand back that same block with what you added, never a
+  second block beside it.
+  ```
+  MY LINKEDIN NOTES (paste this back next time)
+  What I do, and where: <their work and their place>
+  Who I am writing for: <their reader>
+  My topics: <what they comment on>
+  Proof I can use: <each result or story they told you>
+  My positions: <each point they made>
+  Posted: <date | hook | first line>, a line for each post
+  Commented on: <date | each person, and the post's link if they gave one>, a line for each day
+  ```
 - **Read the web only with your AI app's own web tools or this skill's own tools,** for what they asked, and say what
   you will read before you read it. Never fetch a search engine or a website with a script of your own, under a
   borrowed browser name or a made-up identity. Where you have neither, say so, and ask them for what you need.
@@ -139,8 +162,8 @@ they posted, on their yes). If they have no posts to hand, write `voice.md` from
 they tell you (a result, their point, their reader: `/linkedin-post` asks for these, one at a time), and say that you
 did. Every command uses the proof in it before asking for any. On their own computer the notes live in
 `~/.claude/linkedin/`, as the commands say. Anywhere else (an AI app, a cloud computer), keep them in this
-conversation, give them as one block to copy when a piece of work is finished, not at every change, and ask them to
-paste it back next time.
+conversation, give them as the one notes block (in the rules above) when a piece of work is finished, not at every
+change, and ask them to paste it back next time.
 
 ## Earlier work
 
@@ -151,7 +174,7 @@ give a short status: what is done, what is left, and the next step.
 ## Keeping it
 
 - **Claude Code:** the plugin, the install script or copying the folders, as the install section in MORE.md says:
-  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.6.4/MORE.md#install-update-and-remove`.
+  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.6.5/MORE.md#install-update-and-remove`.
 - **ChatGPT:** on a Business, Enterprise, Healthcare or Edu plan, ChatGPT takes the same ZIP: **Plugins → Skills →
   Add → Upload from your computer**, then choose it. OpenAI does not offer skill uploads on Free, Plus or Pro
   (https://help.openai.com/en/articles/20001066-skills-in-chatgpt): there, they paste the link into a new chat each time, and say so plainly.

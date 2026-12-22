@@ -1,3 +1,13 @@
+# LinkedIn 1.6.5
+
+- **A post in fewer steps:** three hooks and one question, then one finished draft.
+- **Cleaner drafts.** The post appears once, with one line under it that says which hook it uses, its length and which words are not yours.
+- **Comments that speak from your own work,** after one question.
+- **Searches for your town** when you name it.
+- **One notes block for your posts and your comments,** to paste back next time.
+
+Free and open source (MIT), by Brian MacDonald. Get it at https://www.bmacbuilds.us/linkedin-skill
+
 # LinkedIn 1.6.4
 
 - **Your comment desk works on day one with no account and no key:** send a screenshot of your feed or paste a few posts, and get your comments back. It also gives you one-tap LinkedIn searches for today's posts on your topics.

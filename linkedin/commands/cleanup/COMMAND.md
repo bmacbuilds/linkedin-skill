@@ -28,6 +28,7 @@ If you cannot run code here, do the tool's three checks by hand from `slop.json`
 and show each with its count: punctuation changed (em dashes, curly quotes,
 ellipses), stock phrases swapped (name each), sentence shapes rewritten (name
 each). Label the result "checked by hand, not by the tool", and give no reason.
+Say nothing about tools, approvals or checks that did not run: do the check by hand and label it.
 
 ## What gets fixed automatically
 

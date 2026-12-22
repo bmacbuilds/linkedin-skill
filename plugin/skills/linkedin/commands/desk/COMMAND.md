@@ -19,6 +19,8 @@ Today, holds the day and the last 8 days.
 
 The helper is `desk.py`, beside this file, Python 3 with nothing installed. Its files live in `linkedin/desk/`.
 Where code cannot run, do the same steps by hand: the list in the chat, and they post.
+Say nothing about tools, approvals or checks that did not run: do the step by hand and say what was done, never
+how, and never why a command did not run.
 
 **No post read, no comment written.** Every comment is written from a post whose words are in this conversation:
 pasted, in a screenshot, or fetched by `desk.py`. With no post yet there are no comments yet: say so in one line and
@@ -39,6 +41,9 @@ The desk needs no account and no key, and a first day never asks for one. Three 
    posts from the last 24 hours, newest first, built from their own topic words (a space becomes `%20`; change
    nothing else). It is a search, not a post you found, so it needs no web search:
    `https://www.linkedin.com/search/results/content/?keywords=B2B%20sales&datePosted=%22past-24h%22&sortBy=%22date_posted%22`
+   **When they named a place** ("around Austin"), the first two searches are a topic with their place after it
+   (`keywords=B2B%20sales%20Austin`), and one line says so: "The first two find only posts that name Austin, so
+   they can be empty. The others are wider." Keep the place with their topics.
    Add one line on whose posts to pick: people they want to know (buyers, peers, people who send them work), not
    others selling what they sell, and: "If you see older posts, set Date posted to Past 24 hours." Its one ask: "Send
    me a screenshot of what you see, or paste up to ten posts: the person's name and the post's words. Your own feed
@@ -48,9 +53,14 @@ The desk needs no account and no key, and a first day never asks for one. Three 
    person, the post's link if they gave it, and the comment in full. A post cut off in a screenshot gets a comment
    only from the words you can read, or is skipped in one line. Fewer than ten is still a round. Then the line on
    whose wording it is, and the one ask: *Paste each under its post, then say "done 1-3", or change any by number.*
-4. **After their first round, once, one line:** "The desk can also find the posts itself each morning, and post the
-   comments you approve for you. Each takes an account of your own: say "set up the full desk"." Only then the
-   set-up below.
+   The list, the wording line and the one ask are the whole message.
+4. **After their first round (their "done"), ask once for their own proof,** when their notes hold none. It is
+   that message's one ask: "One question, so your next comments can speak from your own work: **what is one thing
+   you have seen or fixed on a job lately?**" Keep the answer in their notes under "Proof I can use", in their
+   words, show the notes block with it in, and use it from then on (step 4 of "Message 1").
+5. **Your reply to their answer ends, once, on one line:** "The desk can also find the posts itself each morning,
+   and post the comments you approve for you. Each takes an account of your own: say "set up the full desk"." Only
+   then the set-up below.
 
 **When they ask what Zernio is:** a separate service that posts the comments they approve to LinkedIn for them,
 through LinkedIn's official API, with an account they make. They do not need it: they can paste.
@@ -96,7 +106,13 @@ Their people file is `linkedin/people.json` (`people_file`); if they use Launche
 4. **Write each comment.** Exactly three sentences. It names a number, a claim or a thing from that post, and says
    something none of the comments already there says. Pick its shape from `/linkedin-comment`'s nine types, and
    keep that command's Never list. No "Great post", no hashtags, no emoji unless they write with them. Never say they
-   used a product, did something or said something they did not. Under 1,250 characters. **The offer,** at most 3
+   used a product, did something or said something they did not. A question is about the work in the post, never
+   about a job, an opening or an offer it mentions: that reads as asking for one. **Their own proof,** from their
+   notes or from what they told you here, wherever a post is about something they have done or seen: one of the
+   three sentences says it in their words ("We tried that on 3 hires last year, and 2 were our best"), as the
+   receipt or the datum, never as a pitch (no price, no "I can do yours"), and each story at most once in a
+   round. With no proof of theirs that fits, the comment speaks only about the post. Under 1,250 characters.
+   **The offer,** at most 3
    of the 10, only where the post itself shows interest in what the offer does: the third sentence, helpful, one
    clause, its link in full with `https://`. Never "DM me", never "want the link?", never a second link.
 5. `python3 desk.py add linkedin/desk/today.json` with the ten as `[{kind: "comment", who, headline, profile, link,
@@ -143,8 +159,9 @@ ask: *Say "done 11-15", or which ones you pasted.*
 On "done 11-15", "done all but 4", or "done 1-10" for comments they posted themselves: pass their words exactly to
 `python3 desk.py done "<their words>"`, and say what it printed, in its own numbers and dates. Never mark anything
 they did not name, and never add a number or a date it did not print. Where code cannot run, say which numbers you
-marked, and give one block to save, "Commented on": each person, the post's link and today's date. Ask for it back
-tomorrow: nobody gets a second comment within 7 days.
+marked, in one line with no word on how, and give their notes block to save (the rule "One notes block": it is shared with their posts), with
+their topics and place and, under "Commented on", today's date and each person with the post's link. Ask for it
+back tomorrow: nobody gets a second comment within 7 days.
 
 ## The LinkedIn Today page
 
