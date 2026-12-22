@@ -154,9 +154,9 @@ def _post(data: dict, url: str, source: str) -> dict:
 def fetch(folder: Path, cfg: dict) -> dict:
     """Newest posts from the pool's creators and the topics. Needs the ScrapeCreators key; prints the credits left."""
     if not key(cfg["scrapecreators_key_env"]):
-        return {"error": f"no ScrapeCreators key in ${cfg['scrapecreators_key_env']}: use the app's web search for "
-                         "LinkedIn posts from the last two days, or ask the person to paste them, and write "
-                         "candidates.json yourself"}
+        return {"error": f"no ScrapeCreators key in ${cfg['scrapecreators_key_env']}: the posts are the ones the "
+                         "person brings (a screenshot of their feed, or pasted posts); write those to "
+                         "candidates.json yourself, and never search the web for posts"}
     pool = load(folder / "pool.json", [])
     urls, credits = [], None
     for c in [p for p in pool if p.get("tier") == "A"] + ([p for p in pool if p.get("tier") == "B"]

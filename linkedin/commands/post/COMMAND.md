@@ -13,6 +13,19 @@ description: >-
 Turns one raw idea into a LinkedIn post that sounds like the person who
 posted it.
 
+**The post is theirs.** It holds what they told you, in their words, and three
+things from you: the hook, joining lines that state no fact, and the closing
+question. Never a lesson, advice to the reader, why their kind of work matters,
+or what the money or the time could have gone to ("that's money that could
+have gone to payroll", "this is why it matters"). A point is theirs to make:
+ask for it (step 4), never write it, even marked as yours.
+
+**Every message that shows a draft has the same parts, in this order:** three
+hooks (first draft only), the post in a block to copy, the `POST READY` block
+(`hook:`, `length:` in characters as you counted them, `cleanup:`), `My wording:`
+with each line of yours quoted, and one ask. Under 400 characters, that ask is
+"What happened next?".
+
 ## Before you write
 
 1. Read `~/.claude/linkedin/voice.md` if it exists. That file is the user's
@@ -22,10 +35,14 @@ posted it.
    voice. A post in the wrong voice is worse than no post. In a chat where no file
    can be read, the voice file cannot be read either: ask for the posts all the same.
    That ask is a message's one question, and the first one: never skip it, and never
-   tuck it under another question ("send them later"). If they
-   have none to hand, write without a voice profile, say only that no voice profile
-   was used (never that the draft is "only your words"), and offer them the template
-   (`templates/voice.md` beside LinkedIn's main page) for the rest.
+   tuck it under another question ("send them later"). It is the whole message,
+   with no word on what you looked for or on the post to come: "Can you paste
+   three of your own past LinkedIn posts, so this sounds like you? If you have
+   never posted, say "none" and I'll write it now." If they have none, write the
+   draft now and take the voice from how they write to you here: their own words
+   for things, and their own sentences where they fit ("nobody warned me"). Say in
+   one line that the voice came from their messages here, not from past posts
+   (never that the draft is "only your words").
 2. Read `hooks.json` in this folder. All 21 formulas, with templates, filled
    examples, what each is for, and how each one usually gets ruined.
 3. If the idea is thin - "post about AI" - do not pad it. Ask for what is
@@ -52,13 +69,14 @@ The turn   their own point, in their own words. Never a line you write to refram
 Close      one specific question, or one instruction. Never both.
 ```
 
-Length: 900-1,300 characters is the working range for a text post. Under 400
-reads as a thought, not a post. Over 2,000 needs to earn every line, and the
-"see more" tap has to be paid for by line 2.
+Length: a post is as long as what they told you, and no longer. A full story
+lands at 900-1,300 characters. Over 2,000 needs to earn every line, and the
+"see more" tap has to be paid for by line 2. Under 400, a part of the story is
+missing and only they have it: ask for it (step 4), never fill it.
 
-That range is for a post with that much true to say. Never add a line, a scene or a detail of what happened to
-reach it, and never guess a length: a post made only of their facts can be shorter, and the only length you
-state is one you counted.
+Never add a line, a scene or a detail of what happened to reach a length, and never guess a length: the only
+length you state is one you counted. Where no code runs, the `length:` line shows each line's count and their
+sum, "counted by hand".
 
 ## The loop
 
@@ -88,8 +106,10 @@ block, list every line of yours, the hooks you reworded included, as one line
 that starts "My wording:" and quotes each of those lines, and says nothing about
 the others. The message that
 shows a draft holds only these, in this order: the hooks (first draft only), the
-post, the block below, that list, the files line when you saved a file (in the main
-page's words, exactly), and its one ask. Nothing else: never "everything else is
+post, the block below, that list, the line on where the voice came from (first
+draft only, when they had no past posts), the files line when you saved a file
+for them (in the main page's words, exactly; a working file you made to run a
+tool is never named), and its one ask. Nothing else: never "everything else is
 yours", "the rest is your facts", "your facts in your words" or "I added nothing",
 never a note on why it is short, never a figure or past
 posts that would help, never how long it will be once a blank is filled. A file you name comes with its text
@@ -106,18 +126,34 @@ post at:   Tuesday 8:15am ET (from your plan)
 Reply "yes" to log it, or tell me what to change.
 ```
 
-That line is the only thing the message asks. If you still need something from them (a `{{blank}}`, their past
-posts), ask for that alone instead, and offer the log once it is answered.
+That line is the only thing the message asks. If you still need something from them (a `{{blank}}`), ask for that
+alone instead, and offer the log once it is answered.
 
 Every line in that block is this post's own. The `cleanup:` line comes from the
-cleanup's report; where it could not run, it says the cleanup was done by hand.
+cleanup's report; where it could not run, it reads "checked by hand" with the
+same two counts, and gives no reason.
 The `post at:` line comes only from their plan; with no plan, leave it out.
-Where you cannot keep files, give them the line you would have logged as a
-block to save, instead of logging it.
+
+**A short draft asks for the next part of the story.** When the length you counted is under 400 characters, the
+message's one ask is not the log line. It is the first of these three they have not already answered, in these
+words, then: or say "yes" to keep it as it is.
+
+1. **What happened next?** (the result)
+2. **What would you tell someone in the same spot?** (their point, in their words: it becomes the turn)
+3. **Who do you most want to read this?** (their reader: it shapes the closing question)
+
+Their answer goes into the next draft in their own words. Ask each once. Each answer is also a note about them:
+keep it in `voice.md` (the result under "Proof I can use", their point under "My positions", their reader under
+"Who I am writing for"), so the next post, their profile and their comments use it without asking again.
 
 **5. Never publish.** This skill produces text. The user posts it. On "yes",
 append the post to `~/.claude/linkedin/log.md` with the date, the hook used
 and the first line, so `/linkedin-audit` has a history to work from later.
+Where you cannot keep a file, give that line and their notes as one block, and
+say only "Save this block: it is your log line and your notes." Never a word
+about a file you could not write. End that message on one next step, as its one
+question: "What next? 1. Build relationships through comments (my daily comment
+desk). 2. Another post from this same story. 3. Plan my week on LinkedIn."
 
 ## Rules that make the difference
 

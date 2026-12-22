@@ -19,7 +19,9 @@ credibility with the author.
 The user pastes the post text (and the author's name and role if they have
 it). If they paste a screenshot, read it. If they give you a URL you cannot
 open, ask them to paste the text - do not guess what the post said, and do not
-use browser automation to scrape the feed.
+use browser automation to scrape the feed. No post read, no comment written.
+A datum or a receipt comes only from their notes (`voice.md`) or from what they
+tell you.
 
 ## The nine comment types
 

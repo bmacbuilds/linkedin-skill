@@ -18,7 +18,9 @@ seconds, from the headline and the first two lines of the about.
 Ask the user to paste: headline, about section, current role and the last two
 experience entries, plus whether they have a banner and featured section. A
 screenshot of the top card is enough for the first pass. Do not log into
-LinkedIn on their behalf.
+LinkedIn on their behalf. Their notes come first (`~/.claude/linkedin/voice.md`,
+or what they told you earlier in this conversation): proof and a reader they
+already gave go into the rewrites, and you never ask for them again.
 
 ## Score it
 

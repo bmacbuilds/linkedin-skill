@@ -24,8 +24,10 @@ replacements, 11 typographic substitutions and 11 sentence shapes to flag. It
 is meant to be edited. If the user has a word they always use that the list
 swaps out, take it out of the file.
 
-If you cannot run code here, do the same passes by hand from `slop.json`, and
-say that you did them by hand.
+If you cannot run code here, do the tool's three checks by hand from `slop.json`,
+and show each with its count: punctuation changed (em dashes, curly quotes,
+ellipses), stock phrases swapped (name each), sentence shapes rewritten (name
+each). Label the result "checked by hand, not by the tool", and give no reason.
 
 ## What gets fixed automatically
 

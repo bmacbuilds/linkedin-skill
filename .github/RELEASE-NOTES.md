@@ -1,3 +1,13 @@
+# LinkedIn 1.6.4
+
+- **Your comment desk works on day one with no account and no key:** send a screenshot of your feed or paste a few posts, and get your comments back. It also gives you one-tap LinkedIn searches for today's posts on your topics.
+- **It never writes a comment for a post it has not read.** Before, ChatGPT could hand you ten generic comments.
+- **Posts with more in them:** after a short first draft it asks "What happened next?", and it adds no claim you did not make.
+- **What you tell it once is reused** in your posts, your profile and your comments.
+- **Shorter replies in a chat,** and the same four choices to start in Claude and ChatGPT.
+
+Free and open source (MIT), by Brian MacDonald. Get it at https://www.bmacbuilds.us/linkedin-skill
+
 # LinkedIn 1.6.3
 
 - **Plain links:** every link in the skill is a plain address now, with no tracking tags.

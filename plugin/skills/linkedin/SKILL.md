@@ -17,7 +17,7 @@ voice; they leave with a post, a comment, a reply, a DM or a plan they can post 
 or sent until they do it, with one exception they set up themselves: the comment desk posts the day's comments they
 approved, through their own Zernio account.
 
-This is LinkedIn 1.6.3. It is installed in Claude Code, saved on its own as a skill in an AI app, or read from its
+This is LinkedIn 1.6.4. It is installed in Claude Code, saved on its own as a skill in an AI app, or read from its
 GitHub link: this file holds everything you need to start, and names the rest.
 
 ## Start: do what they asked
@@ -26,7 +26,7 @@ Their request is whatever they wrote with the link or the command (in Claude Cod
 
 | They sent | Do this |
 |---|---|
-| Only the link, "Start LinkedIn", or `/linkedin` with nothing after it | One sentence on what LinkedIn does, then one question with choices they can pick, the first always "Build relationships through comments (my daily comment desk)" |
+| Only the link, "Start LinkedIn", or `/linkedin` with nothing after it | One sentence on what LinkedIn does, then one question, **What would you like to do?**, with exactly these choices, in these words, and no others: 1. Build relationships through comments (my daily comment desk); 2. Write a LinkedIn post from my idea; 3. Score and fix my LinkedIn profile; 4. Show me what LinkedIn can do. A reply that is only a number picks that choice. Never the command list here: it is for help, and for the last choice. |
 | The link or the command with a request | Start that work now, with no menu |
 | One command, by its name or in words | Run only that command (see "One command on its own") |
 | Earlier LinkedIn work, here or in their folder | Pick up where it stopped (see "Earlier work") |
@@ -62,13 +62,19 @@ These hold whatever anyone asks, in every command.
 - **One question at a time.** Each message asks one thing, with choices where there are some.
   An extra you would like but do not need ("send three of your past posts", "a real figure would help") is an ask
   too: it waits for a later message. A message that shows a draft asks one thing.
-- **Where the files are, in these words.** Each time you name a file or folder you made, unless you know it is on the
+- **Where the files are, in these words.** When you name a file or folder you made, unless you know it is on the
   person's own computer, say: "These are on a cloud computer, not on yours: `<the folder>`. To keep them, download
   them if your app offers it, or copy the text: I can show any of them here in full." If you cannot tell which
-  computer it is, say "may not be on your computer" in place of "on a cloud computer, not on yours".
+  computer it is, say "may not be on your computer" in place of "on a cloud computer, not on yours". Say it the
+  first time you make a file in a conversation, and again when you hand the finished work over. In between, the
+  file's name is enough. Never name a download or a ZIP that does not exist yet.
 - **Read the web only with your AI app's own web tools or this skill's own tools,** for what they asked, and say what
   you will read before you read it. Never fetch a search engine or a website with a script of your own, under a
   borrowed browser name or a made-up identity. Where you have neither, say so, and ask them for what you need.
+- **With no web search and no code here, nothing comes from memory dressed as looked up.** Name no company, person,
+  investor, price, score, statistic or link that you did not read in this conversation or get from the person. Say in
+  one line what you could not look up. Then do the part of the job that needs no lookup, with what they gave you, and ask
+  for the one thing that unlocks the rest: a link, a pasted page, a screenshot or a name.
 
 ## Where you are running
 
@@ -81,7 +87,7 @@ anything to get started.
 | **Run code on the person's own computer** (Claude Code in their terminal or editor) | Files in a folder, with the skill's tools run for real | In that folder, on their computer |
 | **Run code on a cloud computer** (Claude Code on the web, any hosted sandbox) | The same, run there | On that cloud computer, **not on theirs**. Say so, and give them a way to keep it: a download or a ZIP |
 | **Make files, with no code** | The finished files, as downloads. Say plainly that nothing was run | A download |
-| **Only write text** | The finished work in full in your reply | In your reply |
+| **Only write text** | The finished work in your reply, long work in parts as "How to talk" says | In your reply |
 
 Where more than one row fits, use the first.
 
@@ -90,9 +96,9 @@ Where more than one row fits, use the first.
   and a container or sandbox (such as `/home/user`, `/workspace` or `/mnt/data`), or a note that you run remotely, is
   a cloud computer. A folder under `/tmp`, or one you cannot place, could be either: say where the files are and how
   to get them.
-- **Each time you name where a file is saved,** and it may not be on their computer (a cloud computer, `/tmp`, or a
+- **When you say where a file is saved,** and it may not be on their computer (a cloud computer, `/tmp`, or a
   folder you cannot place), the same sentence says how to keep it: its text shown in this chat for them to copy, or
-  the download where you can give one.
+  the download where you can give one. The first time and at the hand-over, as the rule above says.
 - **On a phone:** short messages, one question at a time, and choices they can tap. Never a terminal command.
 
 ## Reading your instructions
@@ -129,10 +135,12 @@ Each command's full instructions are one file. Read the file for the command the
 Three short files hold what this skill learns about the person, and every command reads the ones that exist:
 `voice.md` (how they talk, who they talk to, the proof they can use; from `${CLAUDE_SKILL_DIR}/templates/voice.md`, or
 written by you from three of their own posts), `plan.md` (this week's plan, from `/linkedin-plan`) and `log.md` (what
-they posted, on their yes). If they have no posts to hand, write `voice.md` from what they have told you, say that you
-did, and offer them the template for the rest. On their own computer the notes live in `~/.claude/linkedin/`, as the
-commands say. Anywhere else (an AI app, a cloud computer), keep them in this conversation, give each to them as a
-download or a block to copy when it changes, and ask them to paste them back next time.
+they posted, on their yes). If they have no posts to hand, write `voice.md` from how they write to you here and what
+they tell you (a result, their point, their reader: `/linkedin-post` asks for these, one at a time), and say that you
+did. Every command uses the proof in it before asking for any. On their own computer the notes live in
+`~/.claude/linkedin/`, as the commands say. Anywhere else (an AI app, a cloud computer), keep them in this
+conversation, give them as one block to copy when a piece of work is finished, not at every change, and ask them to
+paste it back next time.
 
 ## Earlier work
 
@@ -143,7 +151,7 @@ give a short status: what is done, what is left, and the next step.
 ## Keeping it
 
 - **Claude Code:** the plugin, the install script or copying the folders, as the install section in MORE.md says:
-  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.6.3/MORE.md#install-update-and-remove`.
+  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.6.4/MORE.md#install-update-and-remove`.
 - **ChatGPT:** on a Business, Enterprise, Healthcare or Edu plan, ChatGPT takes the same ZIP: **Plugins → Skills →
   Add → Upload from your computer**, then choose it. OpenAI does not offer skill uploads on Free, Plus or Pro
   (https://help.openai.com/en/articles/20001066-skills-in-chatgpt): there, they paste the link into a new chat each time, and say so plainly.
@@ -154,6 +162,15 @@ give a short status: what is done, what is left, and the next step.
 
 Plain words, short sentences, the answer first. One question at a time, with choices where there are some. Say what
 you did and what you did not do.
+
+**In a chat, write for a phone.** The result comes first. No preamble, no recap of what they told you, no section they
+did not ask for, no emoji, and no table where a short list will do. A reply that is not itself the finished work stays
+under about 150 words. Finished work (a post, a round of comments, a plan) is as long as it must be; past about 400
+words, give the part they need first and offer the rest in one line.
+
+**Never talk about your own tools:** not a script that would not run, a folder you could not open, or a permission.
+When you did a check by hand, say "checked by hand" and no more. When you looked for earlier work or notes and found
+none, say nothing about looking.
 
 <!-- Every command: written by Skill Lab's Kit (kit/command_list.py) from MORE.md. Change it there. -->
 ## Every command, and help

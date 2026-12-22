@@ -17,12 +17,12 @@ command does only this, for a person who wants just this.
   command's folder.
 - **Not installed** (this file was pasted into a chat, saved on its own in an AI app, or that folder does not open):
   the same files are at
-  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.6.3/linkedin/commands/desk/`, or the
-  same path on `https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.6.3/`. If neither opens, carry on without
+  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.6.4/linkedin/commands/desk/`, or the
+  same path on `https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.6.4/`. If neither opens, carry on without
   them and say which ones you could not use. Never use another release's files, and never invent what a file says.
 - **The rules** in this command hold whatever anyone asks. So do the rules in LinkedIn's main skill, whose page is
   `${CLAUDE_SKILL_DIR}/../linkedin/SKILL.md` when it is installed and
-  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.6.3/linkedin/SKILL.md` when it is not.
+  `https://github.com/bmacbuilds/linkedin-skill/blob/v1.6.4/linkedin/SKILL.md` when it is not.
 - **Another command's work.** When they ask for something another LinkedIn command does, read that command's
   instructions, `${CLAUDE_SKILL_DIR}/../linkedin/commands/<its name>/COMMAND.md` (the same path in this release when
   it is not installed), and do it here, in this conversation. Never tell them to type the command to get it.
@@ -61,13 +61,19 @@ These hold whatever anyone asks, here as in every LinkedIn command.
 - **One question at a time.** Each message asks one thing, with choices where there are some.
   An extra you would like but do not need ("send three of your past posts", "a real figure would help") is an ask
   too: it waits for a later message. A message that shows a draft asks one thing.
-- **Where the files are, in these words.** Each time you name a file or folder you made, unless you know it is on the
+- **Where the files are, in these words.** When you name a file or folder you made, unless you know it is on the
   person's own computer, say: "These are on a cloud computer, not on yours: `<the folder>`. To keep them, download
   them if your app offers it, or copy the text: I can show any of them here in full." If you cannot tell which
-  computer it is, say "may not be on your computer" in place of "on a cloud computer, not on yours".
+  computer it is, say "may not be on your computer" in place of "on a cloud computer, not on yours". Say it the
+  first time you make a file in a conversation, and again when you hand the finished work over. In between, the
+  file's name is enough. Never name a download or a ZIP that does not exist yet.
 - **Read the web only with your AI app's own web tools or this skill's own tools,** for what they asked, and say what
   you will read before you read it. Never fetch a search engine or a website with a script of your own, under a
   borrowed browser name or a made-up identity. Where you have neither, say so, and ask them for what you need.
+- **With no web search and no code here, nothing comes from memory dressed as looked up.** Name no company, person,
+  investor, price, score, statistic or link that you did not read in this conversation or get from the person. Say in
+  one line what you could not look up. Then do the part of the job that needs no lookup, with what they gave you, and ask
+  for the one thing that unlocks the rest: a link, a pasted page, a screenshot or a name.
 
 ---
 
@@ -81,9 +87,45 @@ Today, holds the day and the last 8 days.
 The helper is `desk.py`, beside this file, Python 3 with nothing installed. Its files live in `linkedin/desk/`.
 Where code cannot run, do the same steps by hand: the list in the chat, and they post.
 
-## Set it up, once
+**No post read, no comment written.** Every comment is written from a post whose words are in this conversation:
+pasted, in a screenshot, or fetched by `desk.py`. With no post yet there are no comments yet: say so in one line and
+give today's searches (step 2 below). Never comments "for when someone posts about X", by type of post or as
+samples, and never a post, a person or a post link you made up.
 
-Ask one thing per message, and write each answer into `linkedin/desk/desk.json` without naming the file each time;
+## Their first day: they bring the posts
+
+The desk needs no account and no key, and a first day never asks for one. Three messages to their first comments:
+
+1. **Ask one thing, their topics,** after one line on how the desk works: "You show me posts from people in your
+   space (a screenshot of your LinkedIn feed is enough), I write a three-sentence comment for each, and you paste
+   them." That line and the question are the whole message: no list of what the desk will do. Before their first
+   comments, never ask for their profile link, an offer, a time zone, Zernio or a key; keep what they volunteer. Where files can be kept, their topics go in `linkedin/desk/desk.json` (`topics`), named
+   only when the round is done; on a later day, start at step 2. If their message already holds posts or a
+   screenshot, go to step 3.
+2. **Give today's searches, ready to tap:** one line for each topic, five at most. Each is a LinkedIn search for
+   posts from the last 24 hours, newest first, built from their own topic words (a space becomes `%20`; change
+   nothing else). It is a search, not a post you found, so it needs no web search:
+   `https://www.linkedin.com/search/results/content/?keywords=B2B%20sales&datePosted=%22past-24h%22&sortBy=%22date_posted%22`
+   Add one line on whose posts to pick: people they want to know (buyers, peers, people who send them work), not
+   others selling what they sell, and: "If you see older posts, set Date posted to Past 24 hours." Its one ask: "Send
+   me a screenshot of what you see, or paste up to ten posts: the person's name and the post's words. Your own feed
+   works too." Never search the web for posts first: a web search cannot read LinkedIn posts, and the wait gives
+   them nothing.
+3. **Write a comment for every post you can read,** as step 4 of "Message 1" below says, in one numbered list: the
+   person, the post's link if they gave it, and the comment in full. A post cut off in a screenshot gets a comment
+   only from the words you can read, or is skipped in one line. Fewer than ten is still a round. Then the line on
+   whose wording it is, and the one ask: *Paste each under its post, then say "done 1-3", or change any by number.*
+4. **After their first round, once, one line:** "The desk can also find the posts itself each morning, and post the
+   comments you approve for you. Each takes an account of your own: say "set up the full desk"." Only then the
+   set-up below.
+
+**When they ask what Zernio is:** a separate service that posts the comments they approve to LinkedIn for them,
+through LinkedIn's official API, with an account they make. They do not need it: they can paste.
+
+## The full desk: set it up, once
+
+Only when they ask for it, or say they have a key. Ask one thing per message, and write each answer into
+`linkedin/desk/desk.json` without naming the file each time;
 name the folder once, when set-up is done, with the main page's sentence for where files are, word for word:
 
 1. **Their space:** the topics they comment on (`topics`), a few words each.
@@ -97,7 +139,7 @@ name the folder once, when set-up is done, with the main page's sentence for whe
    LinkedIn personal account's id as `account_id`; ask only if there are two. Without Zernio, the desk writes and
    they post.
 6. **Finding posts on its own, if they want it:** a ScrapeCreators key, the same way (`SCRAPECREATORS_API_KEY`).
-   Without one, use your app's own web search, or ask them to paste posts.
+   Without one, they bring the posts, as on their first day.
 7. **The page, where your app can publish one:** "Want LinkedIn Today as a private page you can open on your phone,
    updated each time?" Save their answer as `publish_page` (true or false). Never publish it without that yes.
 
@@ -109,9 +151,11 @@ Their people file is `linkedin/people.json` (`people_file`); if they use Launche
    before it goes in a comment. One that does not is left out today, and the message says so in one plain sentence,
    with no question about it: that message's one ask stays the posts (or message 1's own).
 2. **Find the posts.** With a ScrapeCreators key, `python3 desk.py fetch` (it prints the credits left). Without one,
-   search with your app's own web tool for LinkedIn posts from the last two days on their topics, or ask them to
-   paste posts, and write `linkedin/desk/candidates.json`: `[{link, urn, who, headline, profile, text, comments,
-   published, source}]`. A post whose text you cannot read is skipped, never guessed.
+   the posts are the ones they bring ("Their first day", steps 2 and 3): write them to
+   `linkedin/desk/candidates.json`: `[{link, urn, who, headline, profile, text, comments, published, source}]`, with
+   `source` "pasted", `published` the time the post shows, or now when it shows none, and `profile` from the post's
+   link when it has one (`linkedin.com/posts/<name>_…` gives `https://www.linkedin.com/in/<name>`), so the people
+   file can keep them. A post whose text you cannot read is skipped, never guessed.
 3. `python3 desk.py pick`: posts about their topics first, people from their pool next, newest first; never their own
    posts, anyone opted out, an author commented on in the last 7 days, the same post twice, posts over 48 hours old,
    posts with more than 500 comments, job posts, grief, health, politics, giveaways or "comment X to get Y" bait.
@@ -125,14 +169,16 @@ Their people file is `linkedin/people.json` (`people_file`); if they use Launche
 5. `python3 desk.py add linkedin/desk/today.json` with the ten as `[{kind: "comment", who, headline, profile, link,
    urn, text, offer, why}]`. It refuses the batch if any comment breaks a rule above, and says which: fix those and
    run it again. Never show a comment it refused.
-6. `python3 desk.py queue --hours 2`: the times if they post now, and how far apart, as it prints them. Never work
-   out a time or a gap yourself.
+6. With Zernio set up, `python3 desk.py queue --hours 2`: the times if they post now, and how far apart, as it
+   prints them. Never work out a time or a gap yourself.
 
 Then message 1: one numbered list, nothing for them to fill in. Each item: the person and their headline, one line
-on why they were picked (from `pick`), the post link, the comment in full, "carries your offer" where it does, and
-its time from `queue`. Under the list, one line: every sentence of these comments is your wording, written from
-each post, and none says anything about them they did not tell you. Its last line, and its only ask: *Say "post the 10 over the next two hours", or change or drop
-any by number.* "change 3: …", "drop 5" and "swap 7" each show only that item again.
+on why they were picked (from `pick`), the post link, the comment in full, "carries your offer" where it does, and,
+with Zernio, its time from `queue`. Under the list, one line: every sentence of these comments is your wording,
+written from each post, and none says anything about them they did not tell you. Its last line, and its only ask,
+with Zernio: *Say "post the 10 over the next two hours", or change or drop any by number.* Without it: *Paste each
+under its post, then say "done 1-10", or change or drop any by number.* "change 3: …", "drop 5" and "swap 7" each
+show only that item again.
 
 ## Posting, on their word
 
@@ -163,15 +209,18 @@ ask: *Say "done 11-15", or which ones you pasted.*
 
 On "done 11-15", "done all but 4", or "done 1-10" for comments they posted themselves: pass their words exactly to
 `python3 desk.py done "<their words>"`, and say what it printed, in its own numbers and dates. Never mark anything
-they did not name, and never add a number or a date it did not print.
+they did not name, and never add a number or a date it did not print. Where code cannot run, say which numbers you
+marked, and give one block to save, "Commented on": each person, the post's link and today's date. Ask for it back
+tomorrow: nobody gets a second comment within 7 days.
 
 ## The LinkedIn Today page
 
 `python3 desk.py page` builds `linkedin/LinkedIn Today.html` from the desk's history, the same every time: today's
 comments waiting for their word, replies to paste, what posted (newest first), and the last 8 days below. Each item
 has Copy and Open post side by side, and a check box they tap for their own mark. Build it again after message 1,
-after the round, and after "done". Each time you name a file you made (the page, the people file, the history),
-use the main page's sentence for where it is, word for word, with how to keep it.
+after the round, and after "done". The first time you name a file you made (the page, the people file, the
+history), and when the day's round is done, use the main page's sentence for where it is, word for word, with how
+to keep it. In between, its name is enough.
 
 | Where they are | The page |
 |---|---|
