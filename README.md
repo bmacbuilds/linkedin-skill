@@ -1,8 +1,8 @@
-# LinkedIn
+# LinkedIn Skill for Claude and ChatGPT
 
-Run your LinkedIn with Claude or ChatGPT: a daily comment desk, posts in your own voice, your profile scored, your week, replies and DMs. It writes, you post, or with your own Zernio account it posts the comments you approve.
+Write LinkedIn posts, comments, carousels and DMs in your own voice with Claude or ChatGPT. These 12 free LinkedIn skills also score your profile, plan your week and sort your inbox. It writes, you post, or with your own Zernio account it posts the comments you approve.
 
-Part of the Ownbox Free Skills Library: https://www.ownbox.app/free-skills
+**To start:** paste this link into Claude or ChatGPT, then say what you want: https://github.com/bmacbuilds/linkedin-skill
 
 Bonus: claim your free AI BIO so ChatGPT and other AI can find you, cite you and recommend you before someone else takes your name: https://aibio.site
 
@@ -19,10 +19,12 @@ Its instructions, in one plain text file: https://raw.githubusercontent.com/bmac
 
 Free and open source, by Brian MacDonald. Everything else, and how to install it in Claude Code: [MORE.md](MORE.md).
 
+Part of the Ownbox Free Skills Library: https://www.ownbox.app/free-skills
+
 <!-- Every command: written by Skill Lab's Kit (kit/command_list.py) from MORE.md. Change it there. -->
 ## Every command
 
-LinkedIn is one skill, `/linkedin`, and each of its 12 commands also works on its own: type the command, or say the words. In a chat with LinkedIn, say "help" to see this list.
+LinkedIn has 12 LinkedIn skills for Claude and ChatGPT. Type the command, or say the words. In a chat with LinkedIn, say "help" to see this list.
 
 | Command | Or say |
 |---|---|
@@ -38,3 +40,15 @@ LinkedIn is one skill, `/linkedin`, and each of its 12 commands also works on it
 | `/linkedin-dm` | Write my connection note and follow-ups |
 | `/linkedin-inbox` | Sort my LinkedIn inbox |
 | `/linkedin-audit` | Tell me what worked in my posts |
+
+## Questions people ask
+
+**Can Claude or ChatGPT write my LinkedIn posts?** Yes. Give this skill an idea and it writes the post in your own voice. You post it.
+
+**Can it improve my LinkedIn profile?** Yes. It scores your profile and writes the fixes.
+
+**Does it post for me?** You post what it writes. If you connect your own Zernio account, it posts only the comments you approve.
+
+**Is it free?** Yes, it is free and open source. You use your own Claude or ChatGPT.
+
+**Do I have to install anything?** No. Paste the link above to start. To have `/linkedin` ready in Claude Code, [install it](MORE.md#install-update-and-remove).
