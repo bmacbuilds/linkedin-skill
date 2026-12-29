@@ -4,7 +4,7 @@ Run your LinkedIn with Claude or ChatGPT: a daily comment desk, posts in your ow
 
 Part of the Ownbox Free Skills Library: https://www.ownbox.app/free-skills
 
-Bonus: claim your free AI Bio so ChatGPT and other AI can find you, cite you and recommend you before someone else takes your name: https://aibio.site
+Bonus: claim your free AI BIO so ChatGPT and other AI can find you, cite you and recommend you before someone else takes your name: https://aibio.site
 
 ## What would you like to do?
 
@@ -13,7 +13,7 @@ Bonus: claim your free AI Bio so ChatGPT and other AI can find you, cite you and
 3. **Score and fix my LinkedIn profile.**
 4. **Show me what LinkedIn can do.**
 
-Its instructions, in one plain text file: https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.6.5/linkedin/SKILL.md
+Its instructions, in one plain text file: https://raw.githubusercontent.com/bmacbuilds/linkedin-skill/v1.7.0/linkedin/SKILL.md
 
 **What it sends:** nothing to us. LinkedIn has no server, no account, no analytics and no tracking. The comment desk, if you set it up, uses your own Zernio account (to post the comments you approve) and, if you add one, your own ScrapeCreators key (to find posts).
 
